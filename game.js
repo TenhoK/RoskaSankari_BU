@@ -196,6 +196,7 @@ function PauseGame()
     //document.getElementById("pauseScore").textContent = score;
     document.getElementById("resumeBtn").hidden = false; // PISTETÄÄ RESUME PÄÄLLE
     document.getElementById("pauseBtn").hidden = true; // PISTETÄÄ PAUSE PIILOO
+    document.getElementById("menuBtn").hidden = false; // PISTETÄÄ MENU PÄÄLLE
     ShowScreen("pause");
 }
 
@@ -208,6 +209,7 @@ function ResumeGame()
     musiikki.play();
     document.getElementById("resumeBtn").hidden = true; // PISTETÄÄ RESUME PIILOO
     document.getElementById("pauseBtn").hidden = false; // PISTETÄÄ PAUSE PÄÄLLE
+     document.getElementById("menuBtn").hidden = true; // PISTETÄÄ MENU PIILOO
 }
 
 function QuitGame()
