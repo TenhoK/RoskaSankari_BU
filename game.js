@@ -25,17 +25,22 @@ const keys = { left: false, right: false }; // NÄPPÄIMET VASEN JA OIKEE
 
 function StartGame()
 {
-    document.getElementById("logo").hidden = true; // PISTETÄÄ LOGO PIILOO
-    document.getElementById("startBtn").hidden = true; // PISTETÄÄ ALOTUSNAPPI PIILOO
-    document.getElementById("resumeBtn").hidden = true; // PISTETÄÄ RESUME PIILOO
-    document.getElementById("quitBtn").hidden = true; // PISTETÄÄ QUIT PIILOO
-    document.getElementById("restartBtn").hidden = true; // PISTETÄÄ RESTART PIILOO
-    document.getElementById("menuBtn").hidden = true; // PISTETÄÄ MENU PIILOO
-    document.getElementById("bins").hidden = false; // ROSKIKSET NÄKYVII
-    document.getElementById("score").hidden = false // PISTETÄÄ LOGO PIILOO
-    document.getElementById("pauseBtn").hidden = false; // PISTETÄÄ PAUSE PÄÄLLE
-    tila = "playing"; // PISTETÄÄ PELI TILA PÄÄLLE
+    if (currentItem !== null) currentItem.objekti.remove(); // POSIT VANHA ESINE JOS SE ON OLEMASSA 
 
+    document.getElementById("restartBtn").hidden = true; // RESTART PIILOO
+    document.getElementById("resumeBtn").hidden = true; // RESUME PIILOO
+    document.getElementById("startBtn").hidden = true; // ALOTUSNAPPI PIILOO
+    document.getElementById("pauseBtn").hidden = false; // PAUSE PÄÄLLE
+    document.getElementById("menuBtn").hidden = true; // MENU PIILOO
+    document.getElementById("quitBtn").hidden = true; // QUIT PIILOO
+    document.getElementById("score").hidden = false // LOGO PIILOO
+    document.getElementById("bins").hidden = false; // RODET NÄKYVII
+    document.getElementById("logo").hidden = true; // LOGO PIILOO
+    
+    tila = "playing"; // PISTETÄÄ PELI TILA PÄÄLLE
+    score = 0; // PISTEET NOLLAAN
+
+    UpdateHud();
     SpawnItem();
     PlayMusic();
 
@@ -142,6 +147,7 @@ const aaniScore = new Audio("assets/sounds/score.mp3");
 const aaniEnd  = new Audio("assets/sounds/loppu.mp3");
 // MUSA
 const musiikki = new Audio("assets/sounds/musiikki.mp3");
+
 function PlaySound(aani) 
 {
   aani.currentTime = 0;
@@ -170,53 +176,41 @@ document.getElementById("quitBtn").addEventListener("click", QuitGame);
 document.getElementById("restartBtn").addEventListener("click", StartGame);
 document.getElementById("menuBtn").addEventListener("click", ToMenu);
 
-// TÄÄAVAA SCRRENIN JA SULKEE MUUT
-function ShowScreen(nimi)
-{
-    for (const s of document.querySelectorAll(".screen")) {
-        s.hidden = true;
-    }
-    document.getElementById(nimi).hidden = false;
-}
-//ShowScreen("menu");   // päävalikko
-//ShowScreen("game");   // peli
-//ShowScreen("pause");  // tauko
-//ShowScreen("over");   // loppu
-
 function UpdateHud()
 {
     document.getElementById("score").textContent = score;
-    document.getElementById("lives").textContent = lives;
+    //document.getElementById("lives").textContent = lives; // EI OO VIEL ELÄMII 
 }
 
 function PauseGame()
 {
-    if (tila !== "playing") return;
+    if (tila !== "playing") return; // JOS TILA EI OO "PLAYING" NIIN RETURN
+
     tila = "paused";
     //musiikki.pause();
     //document.getElementById("pauseScore").textContent = score;
-    document.getElementById("resumeBtn").hidden = false; // PISTETÄÄ RESUME PÄÄLLE
-    document.getElementById("pauseBtn").hidden = true; // PISTETÄÄ PAUSE PIILOO
-    document.getElementById("menuBtn").hidden = false; // PISTETÄÄ MENU PÄÄLLE
-    ShowScreen("pause");
+    document.getElementById("restartBtn").hidden = false; // RESTART PÄÄLLE
+    document.getElementById("resumeBtn").hidden = false; // RESUME PÄÄLLE
+    document.getElementById("pauseBtn").hidden = true; // PAUSE PIILOO
+    document.getElementById("menuBtn").hidden = false; // MENU PÄÄLLE
 }
 
 function ResumeGame()
 {
-    //ShowScreen("game");
     tila = "playing";
     lastTime = performance.now();
     requestAnimationFrame(GameLoop);
     musiikki.play();
-    document.getElementById("resumeBtn").hidden = true; // PISTETÄÄ RESUME PIILOO
-    document.getElementById("pauseBtn").hidden = false; // PISTETÄÄ PAUSE PÄÄLLE
-    document.getElementById("menuBtn").hidden = true; // PISTETÄÄ MENU PIILOO
+    document.getElementById("restartBtn").hidden = true; // RESTART PIILOO
+    document.getElementById("resumeBtn").hidden = true; // RESUME PIILOO
+    document.getElementById("pauseBtn").hidden = false; // PAUSE PÄÄLLE
+    document.getElementById("menuBtn").hidden = true; // MENU PIILOO
 }
 
 function QuitGame()
 {
-    EndGame();
     tila = "over";
+    EndGame();
 }
 
 function EndGame()
@@ -226,17 +220,16 @@ function EndGame()
     PlaySound(aaniEnd);
     if (currentItem) { currentItem.objekti.remove(); currentItem = null; }
     document.getElementById("finalScore").textContent = score;
-    //ShowScreen("over");
 }
 
 function ToMenu()
 {
-    document.getElementById("logo").hidden = false; // PISTETÄÄ LOGO PIILOO
-    document.getElementById("startBtn").hidden = false; // PISTETÄÄ ALOTUSNAPPI PIILOO
-    document.getElementById("bins").hidden = false;
-    document.getElementById("resumeBtn").hidden = true; // PISTETÄÄ RESUME PIILOO
-    document.getElementById("menuBtn").hidden = true; // PISTETÄÄ MENU PIILOO
-    currentItem.objekti.remove(); // POSIT VANHA ESINE
-    //ShowScreen("menu");
     tila = "menu";
+    document.getElementById("logo").hidden = false; // LOGO PIILOO
+    document.getElementById("bins").hidden = false; // RODET PIILOO
+    document.getElementById("menuBtn").hidden = true; // MENU PIILOO
+    document.getElementById("resumeBtn").hidden = true; // RESUME PIILOO
+    document.getElementById("startBtn").hidden = false; // STARTTI PIILOO
+    document.getElementById("restartBtn").hidden = true; // RESTART PIILOO
+    if (currentItem !== null)currentItem.objekti.remove(); // POSIT VANHA ESINE JOSE SE ON OLEMAASSA
 }
