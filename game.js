@@ -15,7 +15,6 @@ const items = [
 // omenankota.png TÄÄ ON BIO --
 // metallipurkki.png TÄÄ ON METALLI --
 // muovipullo.png TÄÄ ON MUOVI --
-
 // PELI YLEISII JUTTUTUI..
 let tila = "menu";          // MIKÄ TILANNE PELISSÄ ON MENOSSA
 let currentItem = null;     // "objekti" MITÄ LIIKUTELLAAN PELISSÄ
@@ -139,16 +138,16 @@ function TarkistaLajittelu()
 // ========== NÄPPÄIN TOIMINNOT ============
 document.addEventListener("keydown", (e) => {
     const key = e.key.toLowerCase();
-    if (key === "arrowleft"   key === "a") keys.left = true;
-    if (key === "arrowright"  key === "d") keys.right = true;
-    if (key === "arrowdown"   key === "s") keys.down = true;
+    if (key === "arrowleft",   key === "a") keys.left = true;
+    if (key === "arrowright",  key === "d") keys.right = true;
+    if (key === "arrowdown",   key === "s") keys.down = true;
     if (key === "arrowdown") e.preventDefault(); // ETTEI SIVU SCROLLAA
 });
 document.addEventListener("keyup", (e) => {
     const key = e.key.toLowerCase();
-    if (key === "arrowleft"   key === "a") keys.left = false;
-    if (key === "arrowright"  key === "d") keys.right = false;
-    if (key === "arrowdown"   key === "s") keys.down = false;
+    if (key === "arrowleft",   key === "a") keys.left = false;
+    if (key === "arrowright",  key === "d") keys.right = false;
+    if (key === "arrowdown",   key === "s") keys.down = false;
 });
 
 // ==================== ÄÄNI JUTTUJA =====================
