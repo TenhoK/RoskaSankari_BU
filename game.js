@@ -37,6 +37,7 @@ function StartGame()
     document.getElementById("bins").hidden = false; // RODET NÄKYVII
     document.getElementById("logo").hidden = true; // LOGO PIILOO
     document.getElementById("tekstilogo").hidden = true; // LOGO PIILOO
+     document.getElementById("christmasBtn").hidden = true;
 
     document.getElementById("hud").hidden = false; // HUD PÄÄLLE
     
