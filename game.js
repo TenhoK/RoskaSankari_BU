@@ -36,6 +36,8 @@ function StartGame()
     document.getElementById("score").hidden = false // LOGO PIILOO
     document.getElementById("bins").hidden = false; // RODET NÄKYVII
     document.getElementById("logo").hidden = true; // LOGO PIILOO
+
+    document.getElementById("hud").hidden = false; // HUD PÄÄLLE
     
     tila = "playing"; // PISTETÄÄ PELI TILA PÄÄLLE
     score = 0; // PISTEET NOLLAAN
@@ -193,6 +195,8 @@ function PauseGame()
     document.getElementById("resumeBtn").hidden = false; // RESUME PÄÄLLE
     document.getElementById("pauseBtn").hidden = true; // PAUSE PIILOO
     document.getElementById("menuBtn").hidden = false; // MENU PÄÄLLE
+
+    document.getElementById("pauseMenu").hidden = false; // LOGO PIILOO
 }
 
 function ResumeGame()
@@ -205,6 +209,8 @@ function ResumeGame()
     document.getElementById("resumeBtn").hidden = true; // RESUME PIILOO
     document.getElementById("pauseBtn").hidden = false; // PAUSE PÄÄLLE
     document.getElementById("menuBtn").hidden = true; // MENU PIILOO
+
+    document.getElementById("pauseMenu").hidden = true; // LOGO PIILOO
 }
 
 function QuitGame()
