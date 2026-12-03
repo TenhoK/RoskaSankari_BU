@@ -48,6 +48,7 @@ function StartGame()
     UpdateHud();
     SpawnItem();
     PlayMusic();
+    UpdateHealth();
 
     lastTime = performance.now();
     requestAnimationFrame(GameLoop);
@@ -87,8 +88,31 @@ function AddScore()
 function ReduceLives()
 {
     lives--;
+    UpdateHealth();
     //document.getElementById("score").textContent = score;
    // PlaySound(aaniScore);
+}
+
+function UpdateHealth()
+{
+    if (lives === 1)
+    {
+        document.getElementById("health1").hidden = false; // RESTART PIILOO
+        document.getElementById("health2").hidden = true; // RESTART PIILOO
+        document.getElementById("health3").hidden = true; // RESTART PIILOO
+    }
+    if (lives === 2)
+    {
+        document.getElementById("health1").hidden = false; // RESTART PIILOO
+        document.getElementById("health2").hidden = false; // RESTART PIILOO
+        document.getElementById("health3").hidden = true; // RESTART PIILOO
+    }
+    if (lives === 3)
+    {
+        document.getElementById("health1").hidden = false; // RESTART PIILOO
+        document.getElementById("health2").hidden = false; // RESTART PIILOO
+        document.getElementById("health3").hidden = false; // RESTART PIILOO
+    }
 }
 
 function GameLoop(aika) // PELI LOOPPI
