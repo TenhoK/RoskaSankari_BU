@@ -52,8 +52,6 @@ function StartGame()
     SpawnItem();
     PlayMusic();
     UpdateHealth();
-
-   
 }
 
 function SpawnItem()
@@ -176,8 +174,8 @@ function TarkistaLajittelu()
 
     if (lives <= 0)
     {
-        EndGame();
-        return;
+        //EndGame();
+        //return;
     }
 }
 
