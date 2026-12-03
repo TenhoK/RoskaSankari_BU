@@ -190,3 +190,32 @@ body.joulu {
         transform: translate(-50%, calc(-50% - 12px));
     }
 }
+
+/* ---------- LUMISADE ---------- */
+
+#lumisade {
+    /* display: none;            /* piilossa normaalitilassa / */
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;     /* ei estä klikkauksia */
+    z-index: 0;
+}
+
+body.joulu #lumisade {
+    display: block;           /* näkyy vain joulumoodissa */
+}
+
+.lumihiutale {
+    position: absolute;
+    top: -10px;
+    width: 4px;
+    height: 4px;
+    background: white;
+    animation: lumisade-putoaa linear infinite;
+}
+
+@keyframes lumisade-putoaa {
+    from { transform: translateY(0); }
+    to   { transform: translateY(110vh); }
+} 
