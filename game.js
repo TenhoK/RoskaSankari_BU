@@ -36,6 +36,7 @@ function StartGame()
     document.getElementById("score").hidden = false // LOGO PIILOO
     document.getElementById("bins").hidden = false; // RODET NÄKYVII
     document.getElementById("logo").hidden = true; // LOGO PIILOO
+    document.getElementById("tekstilogo").hidden = true; // LOGO PIILOO
 
     document.getElementById("hud").hidden = false; // HUD PÄÄLLE
     
@@ -134,13 +135,16 @@ function TarkistaLajittelu()
 }
 
 // ========== NÄPPÄIN TOIMINNOT ============
+// ========== NÄPPÄIN TOIMINNOT ============
 document.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowLeft")  keys.left = true;
-    if (e.key === "ArrowRight") keys.right = true;
+    const key = e.key.toLowerCase();
+    if (key === "arrowleft"  || key === "a") keys.left = true;
+    if (key === "arrowright" || key === "d") keys.right = true;
 });
 document.addEventListener("keyup", (e) => {
-    if (e.key === "ArrowLeft")  keys.left = false;
-    if (e.key === "ArrowRight") keys.right = false;
+    const key = e.key.toLowerCase();
+    if (key === "arrowleft"  || key === "a") keys.left = false;
+    if (key === "arrowright" || key === "d") keys.right = false;
 });
 
 // ==================== ÄÄNI JUTTUJA =====================
@@ -237,5 +241,12 @@ function ToMenu()
     document.getElementById("resumeBtn").hidden = true; // RESUME PIILOO
     document.getElementById("startBtn").hidden = false; // STARTTI PIILOO
     document.getElementById("restartBtn").hidden = true; // RESTART PIILOO
+    document.getElementById("tekstilogo").hidden = false; // LOGO PIILOO
     if (currentItem !== null)currentItem.objekti.remove(); // POSIT VANHA ESINE JOSE SE ON OLEMAASSA
+}
+
+function Joulu()
+{
+    //document.getElementById("tekstilogo").hidden = false; // LOGO PIILOO
+    document.getElementById("joulutausta").hidden = false; // JOULU TAUSTA PÄÄLLE
 }
