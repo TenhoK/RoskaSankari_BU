@@ -271,11 +271,12 @@ function EndGame()
     //if (currentItem !== null) currentItem.objekti.remove(); // POSIT VANHA ESINE JOSE SE ON OLEMAASSA
    // document.getElementById("finalScore").textContent = score;
 
+    document.getElementById("bins").hidden = true; // RODET NÄKYVII
     document.getElementById("pauseBtn").hidden = true;
     document.getElementById("menuBtn").hidden = false;
     document.getElementById("restartBtn").hidden = false;
     document.getElementById("pauseMenuBtn").hidden = true; // MENU PÄÄLLE
-     document.getElementById("pauseRestartBtn").hidden = true; // RESTART PÄÄLLE
+    document.getElementById("pauseRestartBtn").hidden = true; // RESTART PÄÄLLE
 
     document.getElementById("pauseMenu").hidden = true; // LOGO PIILOO
     document.getElementById("gameOver").hidden = false;  // GAME OVER PIILOO
@@ -284,8 +285,9 @@ function EndGame()
 function ToMenu()
 {
     tila = "menu";
+    document.getElementById("hud").hidden = true; // HUD PÄÄLLE
     document.getElementById("logo").hidden = false; // LOGO PIILOO
-    document.getElementById("bins").hidden = false; // RODET PIILOO
+    document.getElementById("bins").hidden = true; // RODET PIILOO
     document.getElementById("menuBtn").hidden = true; // MENU PIILOO
     document.getElementById("resumeBtn").hidden = true; // RESUME PIILOO
     document.getElementById("startBtn").hidden = false; // STARTTI PIILOO
