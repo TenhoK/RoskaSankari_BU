@@ -130,6 +130,12 @@ body.joulu {
     width: 120px;
 }
 
+#elamat {
+    width: 20px;
+    height: 20px;
+    image-rendering: pixelated:
+}
+
 /* ---------- TAUKOVALIKKO JA PELI PÄÄTTYI ---------- */
 
 #pauseMenu,
@@ -164,6 +170,7 @@ body.joulu {
     height: auto;
     image-rendering: pixelated;
 }
+
 
 /* ---------- ANIMAATIOT LOGOILLE + TULEVALLE JOULUMODELLE---------- */
 
