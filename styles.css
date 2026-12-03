@@ -1,7 +1,23 @@
+/* ---------- PERUSTA ---------- */
+
 [hidden] {
     display: none !important;
     /* PIILOTTAA ELEMENTIN */
 }
+
+body {
+    margin: 0;
+    /* poistaa selaimen oletusmarginaalin, jotta ei tule vierityspalkkia */
+    overflow: hidden;
+
+    background-image: url("assets/images/taustakuva.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/* ---------- PELIKENTTÄ JA ROSKAT ---------- */
 
 #playfield {
     position: relative;
@@ -19,207 +35,106 @@
     /* PIKSELIT PYSYY TERÄVIN */
 }
 
+/* ---------- ALKUNÄKYMÄ: LOGOT ---------- */
+
 #logo {
+    /* sankari */
     position: absolute;
-    left: 50%;
-    top: 28%;
+    left: 49%;
+    top: 25%;
     transform: translate(-50%, -50%);
-    width: 350px;
+    width: 25vh;
     max-width: 90%;
     pointer-events: none;
+    z-index: 3;
     animation:
         logo-intro 1s cubic-bezier(0.34, 1.56, 0.64, 1) both,
         logo-float 3s ease-in-out 1s infinite;
 }
 
-body {
-    margin: 0;
-    /* poistaa selaimen oletusmarginaalin, jotta ei tule vierityspalkkia */
-    overflow: hidden;
-    /* ...taustakuvan rivit pysyvät ennallaan... */
-
-    background-image: url("assets/images/taustakuva.png");
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
-}
-
-/* täs on napit */
-
-#startBtn {
-    z-index: 10;
-    /* Z 10 ettei mee taustan alle */
+#tekstilogo {
+    /* ROSKASANKARI-teksti */
     position: absolute;
     left: 50%;
-    top: calc(28% + 130px);
-    transform: translateX(-50%);
+    top: 40%;
+    transform: translate(-50%, -50%);
+    width: 45vh;
+    max-width: 90%;
+    pointer-events: none;
+    z-index: 1;
+    image-rendering: pixelated;
+}
+
+/* ---------- NAPIT (yhteinen visuaalinen ilme jokaselle napille) ---------- */
+
+.menu-btn {
+    z-index: 10;
     padding: 0;
     border: none;
     background: none;
     cursor: pointer;
 }
 
-#startBtn img {
+.menu-btn img {
     display: block;
     width: 220px;
-    max-width: 80vw;
+    max-width: 18vh;
     image-rendering: pixelated;
     transition: transform 0.1s;
 }
 
-#startBtn:hover img {
+.menu-btn:hover img {
     transform: scale(1.06);
 }
 
-#startBtn:active img {
+.menu-btn:active img {
     transform: scale(0.96);
 }
 
-#pauseBtn {
-    z-index: 10;
-    /* Z 10 ettei mee taustan alle */
+/* Aloita nappi alkunäkymässä */
+#startBtn {
     position: absolute;
     left: 50%;
-    top: calc(28% + 180px);
+    top: 55%;
     transform: translateX(-50%);
-    padding: 0;
-    border: none;
-    background: none;
-    cursor: pointer;
+}
+
+/* ---------- HUD pisteet + taukonappi ---------- */
+
+#hud {
+    position: fixed;
+    top: 12px;
+    left: 16px;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 24px;
+    font-weight: 700;
+    color: white;
+    text-shadow: 2px 2px 0 #1f2a2e;
 }
 
 #pauseBtn img {
-    display: block;
-    width: 220px;
-    max-width: 80vw;
-    image-rendering: pixelated;
-    transition: transform 0.1s;
+    width: 120px;
 }
 
-#pauseBtn:hover img {
-    transform: scale(1.06);
+/* ---------- TAUKOVALIKKO JA PELI PÄÄTTYI ---------- */
+
+#pauseMenu,
+#gameOver {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 20;
 }
 
-#pauseBtn:active img {
-    transform: scale(0.96);
-}
-
-#quitBtn {
-    z-index: 10;
-    /* Z 10 ettei mee taustan alle */
-    position: absolute;
-    left: 50%;
-    top: calc(28% + 180px);
-    transform: translateX(-50%);
-    padding: 0;
-    border: none;
-    background: none;
-    cursor: pointer;
-}
-
-#quitBtn img {
-    display: block;
-    width: 220px;
-    max-width: 80vw;
-    image-rendering: pixelated;
-    transition: transform 0.1s;
-}
-
-#quitBtn:hover img {
-    transform: scale(1.06);
-}
-
-#quitBtn:active img {
-    transform: scale(0.96);
-}
-
-#resumeBtn {
-    z-index: 10;
-    /* Z 10 ettei mee taustan alle */
-    position: absolute;
-    left: 50%;
-    top: calc(28% + 240px);
-    transform: translateX(-50%);
-    padding: 0;
-    border: none;
-    background: none;
-    cursor: pointer;
-}
-
-#resumeBtn img {
-    display: block;
-    width: 220px;
-    max-width: 80vw;
-    image-rendering: pixelated;
-    transition: transform 0.1s;
-}
-
-#resumeBtn:hover img {
-    transform: scale(1.06);
-}
-
-#resumeBtn:active img {
-    transform: scale(0.96);
-}
-
-#restartBtn {
-    z-index: 10;
-    /* Z 10 ettei mee taustan alle */
-    position: absolute;
-    left: 50%;
-    top: calc(28% + 320px);
-    transform: translateX(-50%);
-    padding: 0;
-    border: none;
-    background: none;
-    cursor: pointer;
-}
-
-#restartBtn img {
-    display: block;
-    width: 220px;
-    max-width: 80vw;
-    image-rendering: pixelated;
-    transition: transform 0.1s;
-}
-
-#restartBtn:hover img {
-    transform: scale(1.06);
-}
-
-#restartBtn:active img {
-    transform: scale(0.96);
-}
-
-#menuBtn {
-    z-index: 10;
-    /* Z 10 ettei mee taustan alle */
-    position: absolute;
-    left: 50%;
-    top: calc(28% + 370px);
-    transform: translateX(-50%);
-    padding: 0;
-    border: none;
-    background: none;
-    cursor: pointer;
-}
-
-#menuBtn img {
-    display: block;
-    width: 220px;
-    max-width: 80vw;
-    image-rendering: pixelated;
-    transition: transform 0.1s;
-}
-
-#menuBtn:hover img {
-    transform: scale(1.06);
-}
-
-#menuBtn:active img {
-    transform: scale(0.96);
-}
+/* ---------- ROSKIKSET ---------- */
 
 #bins {
     position: fixed;
@@ -239,16 +154,7 @@ body {
     image-rendering: pixelated;
 }
 
-#hud {
-    position: fixed;
-    top: 12px;
-    left: 16px;
-    z-index: 2;
-    font-size: 24px;
-    font-weight: 700;
-    color: white;
-    text-shadow: 2px 2px 0 #1f2a2e;
-}
+/* ---------- ANIMAATIOT LOGOILLE + TULEVALLE JOULUMODELLE---------- */
 
 @keyframes logo-intro {
     from {
