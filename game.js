@@ -45,13 +45,15 @@ function StartGame()
     score = 0; // PISTEET NOLLAAN
     lives = 3;
 
+     lastTime = performance.now();
+    requestAnimationFrame(GameLoop);
+
     UpdateHud();
     SpawnItem();
     PlayMusic();
     UpdateHealth();
 
-    lastTime = performance.now();
-    requestAnimationFrame(GameLoop);
+   
 }
 
 function SpawnItem()
@@ -150,22 +152,33 @@ function TarkistaLajittelu()
 {
     // ESINEEN SIJAINTI
     const itemRect = currentItem.objekti.getBoundingClientRect();
-    // LASKETAAN KESKIKOHT
+    // LASKETAAN KESKIKOHTA
     const keski = itemRect.left + itemRect.width / 2;
+    let oikein = false; // OLIKO OIKEIN
+
     // KÄYDÄÄN LÄPI ROSKIKSET
     for (const bin of document.querySelectorAll(".bin"))
     {
-        // ROSKIKSEN SIJAINTI
         const roskis = bin.getBoundingClientRect();
         const osuuAstiaan = keski >= roskis.left && keski <= roskis.right;
-        // LISÄÄ SCORE JOS OSUU
+
         if (osuuAstiaan && bin.dataset.tyyppi === currentItem.tyyppi)
         {
-            AddScore();
+            oikein = true;
         }
     }
-    currentItem.objekti.remove(); // POSIT VANHA ESINE
-    SpawnItem(); // LUODAAN UUS
+
+    if (oikein) AddScore();
+    //else ReduceLives();
+
+    currentItem.objekti.remove(); // POISTETAAN VANHA ESINE
+    currentItem = null;
+
+    if (lives <= 0)
+    {
+        EndGame();
+        return;
+    }
 }
 
 // ========== NÄPPÄIN TOIMINNOT ============
