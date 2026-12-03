@@ -131,9 +131,19 @@ body.joulu {
 }
 
 #elamat {
-    width: 20px;
+    position: fixed;
+    top: 16px;
+    left: 12px;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+#elamat img {
     height: 20px;
-    image-rendering: pixelated:
+    width: 20px;
+    image-rendering: pixelated;
 }
 
 /* ---------- TAUKOVALIKKO JA PELI PÄÄTTYI ---------- */
