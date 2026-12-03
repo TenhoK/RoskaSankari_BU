@@ -181,6 +181,9 @@ document.getElementById("resumeBtn").addEventListener("click", ResumeGame);
 document.getElementById("quitBtn").addEventListener("click", QuitGame);
 document.getElementById("restartBtn").addEventListener("click", StartGame);
 document.getElementById("menuBtn").addEventListener("click", ToMenu);
+document.getElementById("christmasBtn").addEventListener("click", () => {
+    document.body.classList.toggle("joulumode");
+}); 
 
 function UpdateHud()
 {
