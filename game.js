@@ -37,21 +37,23 @@ function StartGame()
     document.getElementById("bins").hidden = false; // RODET NÄKYVII
     document.getElementById("logo").hidden = true; // LOGO PIILOO
     document.getElementById("tekstilogo").hidden = true; // LOGO PIILOO
-     document.getElementById("christmasBtn").hidden = true;
+    document.getElementById("christmasBtn").hidden = true;
 
     document.getElementById("hud").hidden = false; // HUD PÄÄLLE
+    document.getElementById("gameOver").hidden = true;  // GAME OVER PIILOO
+    document.getElementById("pauseMenu").hidden = true; // LOGO PIILOO
     
     tila = "playing"; // PISTETÄÄ PELI TILA PÄÄLLE
     score = 0; // PISTEET NOLLAAN
     lives = 3;
 
-     lastTime = performance.now();
-    requestAnimationFrame(GameLoop);
-
     UpdateHud();
     SpawnItem();
-    PlayMusic();
+    //PlayMusic();
     UpdateHealth();
+
+    lastTime = performance.now();
+    requestAnimationFrame(GameLoop);
 }
 
 function SpawnItem()
@@ -82,7 +84,7 @@ function AddScore()
 {
     score++;
     document.getElementById("score").textContent = score;
-    PlaySound(aaniScore);
+    //PlaySound(aaniScore);
 }
 
 function ReduceLives()
@@ -95,24 +97,9 @@ function ReduceLives()
 
 function UpdateHealth()
 {
-    if (lives === 1)
-    {
-        document.getElementById("health1").hidden = false; // RESTART PIILOO
-        document.getElementById("health2").hidden = true; // RESTART PIILOO
-        document.getElementById("health3").hidden = true; // RESTART PIILOO
-    }
-    if (lives === 2)
-    {
-        document.getElementById("health1").hidden = false; // RESTART PIILOO
-        document.getElementById("health2").hidden = false; // RESTART PIILOO
-        document.getElementById("health3").hidden = true; // RESTART PIILOO
-    }
-    if (lives === 3)
-    {
-        document.getElementById("health1").hidden = false; // RESTART PIILOO
-        document.getElementById("health2").hidden = false; // RESTART PIILOO
-        document.getElementById("health3").hidden = false; // RESTART PIILOO
-    }
+    document.getElementById("health1").hidden = lives < 1;
+    document.getElementById("health2").hidden = lives < 2;
+    document.getElementById("health3").hidden = lives < 3;
 }
 
 function GameLoop(aika) // PELI LOOPPI
@@ -130,9 +117,9 @@ function GameLoop(aika) // PELI LOOPPI
     if (keys.left) currentItem.x -= sivuNopeus * time;    // LIIKUTTAA VASEMALLE
     if (keys.right) currentItem.x += sivuNopeus * time;   // LIIKUTTAA OIKEALLE
     if (keys.down) currentItem.y += sivuNopeus * time;   // LIIKUTTAA OIKEALLE
-    currentItem.x = Math.max(0, Math.min(field.clientWidth - currentItem.objekti.clientWidth, currentItem.x));
-
+    
     currentItem.y += nopeus * time;          // LIIKUTTAA ALASPÄIN
+    currentItem.x = Math.max(0, Math.min(field.clientWidth - currentItem.objekti.clientWidth, currentItem.x));
 
     PiirräItem();
 
@@ -167,31 +154,33 @@ function TarkistaLajittelu()
     }
 
     if (oikein) AddScore();
-    //else ReduceLives();
+    else ReduceLives();
 
     currentItem.objekti.remove(); // POISTETAAN VANHA ESINE
     currentItem = null;
 
     if (lives <= 0)
     {
-        //EndGame();
-        //return;
+        EndGame();
+        return;
     }
+
+    SpawnItem(); // LUODAAN UUS
 }
 
 // ========== NÄPPÄIN TOIMINNOT ============
 document.addEventListener("keydown", (e) => {
     const key = e.key.toLowerCase();
-    if (key === "arrowleft",   key === "a") keys.left = true;
-    if (key === "arrowright",  key === "d") keys.right = true;
-    if (key === "arrowdown",   key === "s") keys.down = true;
+    if (key === "arrowleft" || key === "a") keys.left = true;
+    if (key === "arrowright" || key === "d") keys.right = true;
+    if (key === "arrowdown" || key === "s") keys.down = true;
     if (key === "arrowdown") e.preventDefault(); // ETTEI SIVU SCROLLAA
 });
 document.addEventListener("keyup", (e) => {
     const key = e.key.toLowerCase();
-    if (key === "arrowleft",   key === "a") keys.left = false;
-    if (key === "arrowright",  key === "d") keys.right = false;
-    if (key === "arrowdown",   key === "s") keys.down = false;
+    if (key === "arrowleft" ||  key === "a") keys.left = false;
+    if (key === "arrowright" || key === "d") keys.right = false;
+    if (key === "arrowdown" || key === "s") keys.down = false;
 });
 
 // ==================== ÄÄNI JUTTUJA =====================
@@ -228,7 +217,10 @@ document.getElementById("resumeBtn").addEventListener("click", ResumeGame);
 document.getElementById("quitBtn").addEventListener("click", QuitGame);
 document.getElementById("restartBtn").addEventListener("click", StartGame);
 document.getElementById("menuBtn").addEventListener("click", ToMenu);
-document.getElementById("christmasBtn").addEventListener("click", Joulu); 
+document.getElementById("christmasBtn").addEventListener("click", Joulu);
+
+document.getElementById("pauseRestartBtn").addEventListener("click", StartGame);
+document.getElementById("pauseMenuBtn").addEventListener("click", ToMenu);
 
 function UpdateHud()
 {
@@ -243,12 +235,11 @@ function PauseGame()
     tila = "paused";
     //musiikki.pause();
     //document.getElementById("pauseScore").textContent = score;
-    document.getElementById("restartBtn").hidden = false; // RESTART PÄÄLLE
+    document.getElementById("pauseMenu").hidden = false; // LOGO PIILOO
+    document.getElementById("pauseRestartBtn").hidden = false; // RESTART PÄÄLLE
     document.getElementById("resumeBtn").hidden = false; // RESUME PÄÄLLE
     document.getElementById("pauseBtn").hidden = true; // PAUSE PIILOO
-    document.getElementById("menuBtn").hidden = false; // MENU PÄÄLLE
-
-    document.getElementById("pauseMenu").hidden = false; // LOGO PIILOO
+    document.getElementById("pauseMenuBtn").hidden = false; // MENU PÄÄLLE
 }
 
 function ResumeGame()
@@ -256,13 +247,14 @@ function ResumeGame()
     tila = "playing";
     lastTime = performance.now();
     requestAnimationFrame(GameLoop);
-    musiikki.play();
+    //musiikki.play();
     document.getElementById("restartBtn").hidden = true; // RESTART PIILOO
     document.getElementById("resumeBtn").hidden = true; // RESUME PIILOO
     document.getElementById("pauseBtn").hidden = false; // PAUSE PÄÄLLE
     document.getElementById("menuBtn").hidden = true; // MENU PIILOO
 
     document.getElementById("pauseMenu").hidden = true; // LOGO PIILOO
+    document.getElementById("gameOver").hidden = true;  // GAME OVER PIILOO
 }
 
 function QuitGame()
@@ -274,10 +266,19 @@ function QuitGame()
 function EndGame()
 {
     tila = "over";
-    StopMusic();
-    PlaySound(aaniEnd);
-    if (currentItem) { currentItem.objekti.remove(); currentItem = null; }
-    document.getElementById("finalScore").textContent = score;
+    //StopMusic();
+    //PlaySound(aaniEnd);
+    //if (currentItem !== null) currentItem.objekti.remove(); // POSIT VANHA ESINE JOSE SE ON OLEMAASSA
+   // document.getElementById("finalScore").textContent = score;
+
+    document.getElementById("pauseBtn").hidden = true;
+    document.getElementById("menuBtn").hidden = false;
+    document.getElementById("restartBtn").hidden = false;
+    document.getElementById("pauseMenuBtn").hidden = true; // MENU PÄÄLLE
+     document.getElementById("pauseRestartBtn").hidden = true; // RESTART PÄÄLLE
+
+    document.getElementById("pauseMenu").hidden = true; // LOGO PIILOO
+    document.getElementById("gameOver").hidden = false;  // GAME OVER PIILOO
 }
 
 function ToMenu()
@@ -290,13 +291,19 @@ function ToMenu()
     document.getElementById("startBtn").hidden = false; // STARTTI PIILOO
     document.getElementById("restartBtn").hidden = true; // RESTART PIILOO
     document.getElementById("tekstilogo").hidden = false; // LOGO PIILOO
-    if (currentItem !== null)currentItem.objekti.remove(); // POSIT VANHA ESINE JOSE SE ON OLEMAASSA
+    document.getElementById("christmasBtn").hidden = false;
+
+
+    document.getElementById("gameOver").hidden = true;  // GAME OVER PIILOO
+    document.getElementById("pauseMenu").hidden = true; // LOGO PIILOO
+
+    if (currentItem !== null) currentItem.objekti.remove(); // POSIT VANHA ESINE JOSE SE ON OLEMAASSA
 }
 
 function Joulu()
 {
     //document.getElementById("tekstilogo").hidden = false; // LOGO PIILOO
-    document.body.classList.toggle("joulumode");
+    document.body.classList.toggle("joulu");
     document.getElementById("tausta").hidden = true; // JOULU TAUSTA PÄÄLLE
     document.getElementById("joulutausta").hidden = false; // JOULU TAUSTA PÄÄLLE
 }

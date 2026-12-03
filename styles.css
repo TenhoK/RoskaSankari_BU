@@ -131,13 +131,9 @@ body.joulu {
 }
 
 #elamat {
-    position: fixed;
-    top: 16px;
-    left: 12px;
-    z-index: 2;
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 8px;
 }
 
 #elamat img {
