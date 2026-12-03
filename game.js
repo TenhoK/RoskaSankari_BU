@@ -136,7 +136,6 @@ function TarkistaLajittelu()
 }
 
 // ========== NÄPPÄIN TOIMINNOT ============
-// ========== NÄPPÄIN TOIMINNOT ============
 document.addEventListener("keydown", (e) => {
     const key = e.key.toLowerCase();
     if (key === "arrowleft"  || key === "a") keys.left = true;
@@ -182,9 +181,7 @@ document.getElementById("resumeBtn").addEventListener("click", ResumeGame);
 document.getElementById("quitBtn").addEventListener("click", QuitGame);
 document.getElementById("restartBtn").addEventListener("click", StartGame);
 document.getElementById("menuBtn").addEventListener("click", ToMenu);
-document.getElementById("christmasBtn").addEventListener("click", () => {
-    document.body.classList.toggle("joulumode");
-}); 
+document.getElementById("christmasBtn").addEventListener("click", Joulu); 
 
 function UpdateHud()
 {
@@ -252,5 +249,7 @@ function ToMenu()
 function Joulu()
 {
     //document.getElementById("tekstilogo").hidden = false; // LOGO PIILOO
+    document.body.classList.toggle("joulumode");
+    document.getElementById("tausta").hidden = true; // JOULU TAUSTA PÄÄLLE
     document.getElementById("joulutausta").hidden = false; // JOULU TAUSTA PÄÄLLE
 }
