@@ -17,6 +17,17 @@ body {
     background-attachment: fixed;
 }
 
+#christmasBtn {
+    position: absolute;
+    left: 50%;
+    top: 52%;
+    transform: translateX(-50%);
+}
+
+body.joulu {
+    background-image: url("assets/images/taustakuva_joulu.png");
+}
+
 /* ---------- PELIKENTTÄ JA ROSKAT ---------- */
 
 #playfield {
