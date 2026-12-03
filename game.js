@@ -20,6 +20,7 @@ let tila = "menu";          // MIKÄ TILANNE PELISSÄ ON MENOSSA
 let currentItem = null;     // "objekti" MITÄ LIIKUTELLAAN PELISSÄ
 let lastTime = 0;           // AIKA PÄIVITETTY VIIMEKS
 let score = 0;              // PISTEET
+let lives = 3;             // ElÄMÄT
 const keys = { left: false, right: false, down: false }; // NÄPPÄIMET VASEN JA OIKEE
 
 function StartGame()
@@ -42,6 +43,7 @@ function StartGame()
     
     tila = "playing"; // PISTETÄÄ PELI TILA PÄÄLLE
     score = 0; // PISTEET NOLLAAN
+    lives = 3;
 
     UpdateHud();
     SpawnItem();
@@ -80,6 +82,13 @@ function AddScore()
     score++;
     document.getElementById("score").textContent = score;
     PlaySound(aaniScore);
+}
+
+function ReduceLives()
+{
+    lives--;
+    //document.getElementById("score").textContent = score;
+   // PlaySound(aaniScore);
 }
 
 function GameLoop(aika) // PELI LOOPPI
