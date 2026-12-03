@@ -21,7 +21,7 @@ let tila = "menu";          // MIKÄ TILANNE PELISSÄ ON MENOSSA
 let currentItem = null;     // "objekti" MITÄ LIIKUTELLAAN PELISSÄ
 let lastTime = 0;           // AIKA PÄIVITETTY VIIMEKS
 let score = 0;              // PISTEET
-const keys = { left: false, right: false }; // NÄPPÄIMET VASEN JA OIKEE
+const keys = { left: false, right: false, down: false }; // NÄPPÄIMET VASEN JA OIKEE
 
 function StartGame()
 {
@@ -97,6 +97,7 @@ function GameLoop(aika) // PELI LOOPPI
 
     if (keys.left) currentItem.x -= sivuNopeus * time;    // LIIKUTTAA VASEMALLE
     if (keys.right) currentItem.x += sivuNopeus * time;   // LIIKUTTAA OIKEALLE
+    if (keys.down) currentItem.y += sivuNopeus * time;   // LIIKUTTAA OIKEALLE
     currentItem.x = Math.max(0, Math.min(field.clientWidth - currentItem.objekti.clientWidth, currentItem.x));
 
     currentItem.y += nopeus * time;          // LIIKUTTAA ALASPÄIN
@@ -138,13 +139,16 @@ function TarkistaLajittelu()
 // ========== NÄPPÄIN TOIMINNOT ============
 document.addEventListener("keydown", (e) => {
     const key = e.key.toLowerCase();
-    if (key === "arrowleft"  || key === "a") keys.left = true;
-    if (key === "arrowright" || key === "d") keys.right = true;
+    if (key === "arrowleft"   key === "a") keys.left = true;
+    if (key === "arrowright"  key === "d") keys.right = true;
+    if (key === "arrowdown"   key === "s") keys.down = true;
+    if (key === "arrowdown") e.preventDefault(); // ETTEI SIVU SCROLLAA
 });
 document.addEventListener("keyup", (e) => {
     const key = e.key.toLowerCase();
-    if (key === "arrowleft"  || key === "a") keys.left = false;
-    if (key === "arrowright" || key === "d") keys.right = false;
+    if (key === "arrowleft"   key === "a") keys.left = false;
+    if (key === "arrowright"  key === "d") keys.right = false;
+    if (key === "arrowdown"   key === "s") keys.down = false;
 });
 
 // ==================== ÄÄNI JUTTUJA =====================
