@@ -233,27 +233,36 @@ body.joulu #lumisade {
     to   { transform: translateY(110vh); }
 } 
 
+/* ---------- LIIKUTUSNAPIT (TESTI: NÄKYY MYÖS KONEELLA) ---------- */
 .mobiili-btn {
-    display: none; /* PIILOSSA TIETOKONEELLA /
+    display: block;
+    position: fixed;
+    bottom: 30vh;
+    z-index: 15;
+    width: 72px;
+    height: 72px;
+    font-size: 32px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.7);
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
 }
 
-@media (pointer: coarse) {
+#vasenBtn {
+    left: 16px;
+}
+
+#oikeaBtn {
+    right: 16px;
+}
+
+@media (pointer: fine) {
     .mobiili-btn {
-        display: block;
-        position: fixed;
-        bottom: 30vh;       / ROSKISTEN YLÄPUOLELLA /
-        width: 72px;
-        height: 72px;
-        font-size: 32px;
-        border: none;
-        border-radius: 50%;
-        background: rgba(255, 255, 255, 0.7);
-        touch-action: none;
-        user-select: none;
-        -webkit-user-select: none;
-        -webkit-touch-callout: none;
+        display: none;
     }
 
-    #vasenBtn { left: 16px; }   / VASEN REUNA /
-    #oikeaBtn { right: 16px; }  / OIKEA REUNA */
+    /* PIILOON HIIRTÄ KÄYTTÄVILLÄ */
 }
