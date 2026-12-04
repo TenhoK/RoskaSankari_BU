@@ -223,6 +223,19 @@ document.getElementById("christmasBtn").addEventListener("click", Joulu);
 document.getElementById("pauseRestartBtn").addEventListener("click", StartGame); // UUS
 document.getElementById("pauseMenuBtn").addEventListener("click", ToMenu); // UUS
 
+// ========== MOBIILI NAPIT ============
+function KytkeNappi(id, suunta)
+{
+    const nappi = document.getElementById(id);
+    nappi.addEventListener("pointerdown", () => keys[suunta] = true);
+    nappi.addEventListener("pointerup", () => keys[suunta] = false);
+    nappi.addEventListener("pointercancel", () => keys[suunta] = false);
+    nappi.addEventListener("pointerleave", () => keys[suunta] = false);
+}
+
+KytkeNappi("vasenBtn", "left");
+KytkeNappi("oikeaBtn", "right");
+
 function UpdateHud()
 {
     document.getElementById("score").textContent = score;

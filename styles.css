@@ -232,3 +232,28 @@ body.joulu #lumisade {
     from { transform: translateY(0); }
     to   { transform: translateY(110vh); }
 } 
+
+.mobiili-btn {
+    display: none; /* PIILOSSA TIETOKONEELLA /
+}
+
+@media (pointer: coarse) {
+    .mobiili-btn {
+        display: block;
+        position: fixed;
+        bottom: 30vh;       / ROSKISTEN YLÄPUOLELLA /
+        width: 72px;
+        height: 72px;
+        font-size: 32px;
+        border: none;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.7);
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-touch-callout: none;
+    }
+
+    #vasenBtn { left: 16px; }   / VASEN REUNA /
+    #oikeaBtn { right: 16px; }  / OIKEA REUNA */
+}
