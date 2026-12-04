@@ -161,18 +161,20 @@ body.joulu {
 
 #bins {
     position: fixed;
-    left: 0;
-    right: 0;
+    left: 50%;
+    transform: translateX(-50%);
     bottom: 0;
+    width: 100%;
+    max-width: 700px;
     display: flex;
     justify-content: space-evenly;
-    gap: 8px;
+    gap: 0px;
     z-index: 2;
 }
 
 .bin {
-    width: 18%;
-    max-width: 160px;
+    width: 15%;
+    max-width: 80px;
     height: auto;
     image-rendering: pixelated;
 }
@@ -207,31 +209,32 @@ body.joulu {
 /* ---------- LUMISADE ---------- */
 
 #lumisade {
-    /* display: none;            /* piilossa normaalitilassa / */
+    display: none;            /* piilotettu normitilassa */
     position: fixed;
     inset: 0;
     overflow: hidden;
-    pointer-events: none;     /* ei estä klikkauksia */
-    z-index: 0;
+    pointer-events: none;
+    z-index: 1;
 }
 
 body.joulu #lumisade {
-    display: block;           /* näkyy vain joulumoodissa */
+    display: block;           /* näkyy vain joulumodessa */
 }
 
 .lumihiutale {
     position: absolute;
-    top: -10px;
-    width: 4px;
-    height: 4px;
-    background: white;
+    top: -40px;
+    width: 24px;
+    height: 24px;
+    background: url('assets/images/lumihiutale.png') center / contain no-repeat;
+    image-rendering: pixelated;
     animation: lumisade-putoaa linear infinite;
 }
 
 @keyframes lumisade-putoaa {
-    from { transform: translateY(0); }
-    to   { transform: translateY(110vh); }
-} 
+    from { transform: translate(0, 0); }
+    to   { transform: translate(var(--drift, 0px), 110vh); }
+}
 
 /* ---------- LIIKUTUSNAPIT (TESTI: NÄKYY MYÖS KONEELLA) ---------- */
 .mobiili-btn {
@@ -244,7 +247,9 @@ body.joulu #lumisade {
     font-size: 32px;
     border: none;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.7);
+    background: center / contain no-repeat;
+    padding: 0;
+    image-rendering: pixelated;
     touch-action: none;
     user-select: none;
     -webkit-user-select: none;
@@ -253,10 +258,12 @@ body.joulu #lumisade {
 
 #vasenBtn {
     left: 16px;
+    background-image: url('assets/images/nuoli_vasen.png');
 }
 
 #oikeaBtn {
     right: 16px;
+    background-image: url('assets/images/nuoli_oikea.png');
 }
 
 @media (pointer: fine) {

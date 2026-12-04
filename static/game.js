@@ -4,14 +4,19 @@
 const items = [
     {nimi: "Banaani",       tyyppi: "Bio",      kuva: "banaani.png"},
     {nimi: "Omena",         tyyppi: "Bio",      kuva: "omenankota.png"},
+    {nimi: "Vesimeloni",    tyyppi: "Bio",      kuva: "vesimeloni.png"},
     {nimi: "Tolkki",        tyyppi: "Metalli",  kuva: "tolkki.png"},
+    {nimi: "Korkki",        tyyppi: "Metalli",  kuva: "pullonkorkki.png"},
     {nimi: "Metallipurkki", tyyppi: "Metalli",  kuva: "metallipurkki.png"},
     {nimi: "Pahvilaatikko", tyyppi: "Kartonki", kuva: "pahvilaatikko.png"},
+    {nimi: "Kananmunakenno",tyyppi: "Kartonki", kuva: "kananmunakenno.png"},
     {nimi: "Paperipussi",   tyyppi: "Kartonki", kuva: "paperipussi.png"},
     {nimi: "Lasipullo",     tyyppi: "Lasi",     kuva: "lasipullo.png"},
     {nimi: "Lasipullo2",    tyyppi: "Lasi",     kuva: "lasipullo2.png"},
+    {nimi: "Lasipullo3",    tyyppi: "Lasi",     kuva: "lasipullo3.png"},
     {nimi: "Muovipussi",    tyyppi: "Muovi",    kuva: "muovipussi.png"},
-    {nimi: "Muovipullo",    tyyppi: "Muovi",    kuva: "muovipullo.png"}
+    {nimi: "Muovipullo",    tyyppi: "Muovi",    kuva: "muovipullo.png"},
+    {nimi: "Jugurttipurkki",tyyppi: "Muovi",    kuva: "jugurttipurkki.png"}
 ];
 
 // PELI YLEISII JUTTUTUI..
