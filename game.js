@@ -65,11 +65,14 @@ function SpawnPilvi()
     const pilvi = document.createElement("img");
     pilvi.src = "assets/images/pilvi.png";
     pilvi.className = "pilvi";
-    pilvi.style.top = Math.random() * (field.clientHeight * 0.4) + "px";       // SATUNNAINEN KORKEUS YLÄOSASSA
-    pilvi.style.animationDuration = (15 + Math.random() * 15) + "s";           // SATUNNAINEN NOPEUS
+
+    const koko = 0.8 + Math.random() * 0.7;
+    pilvi.style.width = (120 * koko) + "px";
+    pilvi.style.top = Math.random() * (field.clientHeight * 0.4) + "px";
+    pilvi.style.animationDuration = (15 + Math.random() * 15) + "s";
     field.appendChild(pilvi);
 
-    pilvi.addEventListener("animationend", () => pilvi.remove());              // POISTUU KUN PÄÄSEE LÄPI
+    pilvi.addEventListener("animationend", () => pilvi.remove());
 }
 
 setInterval(SpawnPilvi, 4000);   // UUSI PILVI 4 SEKUNNIN VÄLEIN
