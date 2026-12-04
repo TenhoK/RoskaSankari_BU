@@ -7,14 +7,13 @@ const items = [
     {nimi: "Tolkki",        tyyppi: "Metalli",  kuva: "tolkki.png"},
     {nimi: "Metallipurkki", tyyppi: "Metalli",  kuva: "metallipurkki.png"},
     {nimi: "Pahvilaatikko", tyyppi: "Kartonki", kuva: "pahvilaatikko.png"},
+    {nimi: "Paperipussi",   tyyppi: "Kartonki", kuva: "paperipussi.png"},
     {nimi: "Lasipullo",     tyyppi: "Lasi",     kuva: "lasipullo.png"},
+    {nimi: "Lasipullo2",    tyyppi: "Lasi",     kuva: "lasipullo2.png"},
     {nimi: "Muovipussi",    tyyppi: "Muovi",    kuva: "muovipussi.png"},
     {nimi: "Muovipullo",    tyyppi: "Muovi",    kuva: "muovipullo.png"}
 ];
 
-// omenankota.png TÄÄ ON BIO --
-// metallipurkki.png TÄÄ ON METALLI --
-// muovipullo.png TÄÄ ON MUOVI --
 // PELI YLEISII JUTTUTUI..
 let tila = "menu";          // MIKÄ TILANNE PELISSÄ ON MENOSSA
 let currentItem = null;     // "objekti" MITÄ LIIKUTELLAAN PELISSÄ
@@ -221,8 +220,8 @@ document.getElementById("restartBtn").addEventListener("click", StartGame);
 document.getElementById("menuBtn").addEventListener("click", ToMenu);
 document.getElementById("christmasBtn").addEventListener("click", Joulu);
 
-document.getElementById("pauseRestartBtn").addEventListener("click", StartGame);
-document.getElementById("pauseMenuBtn").addEventListener("click", ToMenu);
+document.getElementById("pauseRestartBtn").addEventListener("click", StartGame); // UUS
+document.getElementById("pauseMenuBtn").addEventListener("click", ToMenu); // UUS
 
 function UpdateHud()
 {
