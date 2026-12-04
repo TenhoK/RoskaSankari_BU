@@ -229,7 +229,7 @@ function StopMusic()
 {
     musiikki.loop = false;
     musiikki.volume = 0.3;
-    musiikki.stop();
+    musiikki.pause();
 }
 
 // ==================== BUTTONS =====================
