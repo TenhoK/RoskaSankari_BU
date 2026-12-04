@@ -358,19 +358,18 @@ function HaeTulokset()
     return JSON.parse(localStorage.getItem("tulokset")) || [];
 }
 
+// ========== TULOKSET ============
+let tulokset = JSON.parse(localStorage.getItem("tulokset")) || [];
+
 function TallennaTulos()
 {
-    const nimi = document.getElementById("nimiInput").value.trim() || "Nimetön";
+    const nimi = document.getElementById("nimiInput").value || "Nimetön";
 
-    const tulokset = HaeTulokset();
     tulokset.push({ nimi: nimi, pisteet: score });
-
-    tulokset.sort((a, b) => b.pisteet - a.pisteet);   // PARAS ENSIN
-    tulokset.splice(10);                               // VAIN 10 PARASTA
+    tulokset.sort((a, b) => b.pisteet - a.pisteet);   // SUURIN YLIN
+    tulokset = tulokset.slice(0, 5);                  // VAIN 5 PARASTA
 
     localStorage.setItem("tulokset", JSON.stringify(tulokset));
-
-    document.getElementById("nimiLaatikko").hidden = true;   // ESTÄÄ TUPLATALLENNUKSEN
     NaytaTulokset();
 }
 
@@ -379,13 +378,16 @@ function NaytaTulokset()
     const lista = document.getElementById("tulosLista");
     lista.innerHTML = "";
 
-    for (const tulos of HaeTulokset())
+    for (const t of tulokset)
     {
         const rivi = document.createElement("li");
-        rivi.textContent = tulos.nimi + " - " + tulos.pisteet;   // textContent ESTÄÄ HTML-INJEKTION
+        rivi.textContent = t.nimi + " - " + t.pisteet;
         lista.appendChild(rivi);
     }
 }
+
+document.getElementById("tallennaBtn").addEventListener("click", TallennaTulos);
+NaytaTulokset();
 
 function LataaJson()
 {
