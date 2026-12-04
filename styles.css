@@ -266,3 +266,26 @@ body.joulu #lumisade {
 
     /* PIILOON HIIRTÄ KÄYTTÄVILLÄ */
 }
+
+#playfield {
+    position: relative;
+    overflow: hidden;      /* pilvet eivät näy kentän ulkopuolella */
+}
+
+.pilvi {
+    position: absolute;
+    left: 100%;            /* aloittaa kentän oikean reunan takaa */
+    width: 120px;
+    z-index: 0;
+    pointer-events: none;  /* ei estä pelaamista */
+    animation: pilviLiike linear forwards;
+}
+
+@keyframes pilviLiike {
+    from { transform: translateX(0); }
+    to   { transform: translateX(calc(-100vw - 300px)); }
+}
+
+.item {
+    z-index: 1;            /* esineet pilvien edessä */
+}
