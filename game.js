@@ -318,6 +318,11 @@ function EndGame()
 
     document.getElementById("pauseMenu").hidden = true; // LOGO PIILOO
     document.getElementById("gameOver").hidden = false;  // GAME OVER PIILOO
+
+
+    document.getElementById("nimiLaatikko").hidden = false;   // NÄYTETÄÄN NIMIKENTTÄ
+    document.getElementById("nimiInput").value = "";
+    NaytaTulokset();
 }
 
 function ToMenu()
@@ -351,3 +356,50 @@ function Joulu()
 
     PlaySound(aaniClick); // CLICK ÄÄNI
 }
+
+// ========== TULOKSET (JSON) ============
+function HaeTulokset()
+{
+    return JSON.parse(localStorage.getItem("tulokset")) || [];
+}
+
+function TallennaTulos()
+{
+    const nimi = document.getElementById("nimiInput").value.trim() || "Nimetön";
+
+    const tulokset = HaeTulokset();
+    tulokset.push({ nimi: nimi, pisteet: score });
+
+    tulokset.sort((a, b) => b.pisteet - a.pisteet);   // PARAS ENSIN
+    tulokset.splice(10);                               // VAIN 10 PARASTA
+
+    localStorage.setItem("tulokset", JSON.stringify(tulokset));
+
+    document.getElementById("nimiLaatikko").hidden = true;   // ESTÄÄ TUPLATALLENNUKSEN
+    NaytaTulokset();
+}
+
+function NaytaTulokset()
+{
+    const lista = document.getElementById("tulosLista");
+    lista.innerHTML = "";
+
+    for (const tulos of HaeTulokset())
+    {
+        const rivi = document.createElement("li");
+        rivi.textContent = tulos.nimi + " - " + tulos.pisteet;   // textContent ESTÄÄ HTML-INJEKTION
+        lista.appendChild(rivi);
+    }
+}
+
+function LataaJson()
+{
+    const data = JSON.stringify(HaeTulokset(), null, 2);
+    const linkki = document.createElement("a");
+    linkki.href = URL.createObjectURL(new Blob([data], { type: "application/json" }));
+    linkki.download = "tulokset.json";
+    linkki.click();
+}
+
+document.getElementById("tallennaBtn").addEventListener("click", TallennaTulos);
+document.getElementById("lataaBtn").addEventListener("click", LataaJson);
