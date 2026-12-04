@@ -49,11 +49,13 @@ function StartGame()
 
     UpdateHud();
     SpawnItem();
-    //PlayMusic();
+    PlayMusic();
     UpdateHealth();
 
     lastTime = performance.now();
     requestAnimationFrame(GameLoop);
+
+    PlaySound(aaniClick); // CLICK ÄÄNI
 }
 
 function SpawnItem()
@@ -84,7 +86,7 @@ function AddScore()
 {
     score++;
     document.getElementById("score").textContent = score;
-    //PlaySound(aaniScore);
+    PlaySound(aaniScore);
 }
 
 function ReduceLives()
@@ -184,11 +186,11 @@ document.addEventListener("keyup", (e) => {
 });
 
 // ==================== ÄÄNI JUTTUJA =====================
-const aaniClick = new Audio("assets/sounds/click.mp3");
-const aaniScore = new Audio("assets/sounds/score.mp3");
+const aaniClick = new Audio("assets/sounds/clickSound.wav");
+const aaniScore = new Audio("assets/sounds/pointSound.wav");
 const aaniEnd  = new Audio("assets/sounds/loppu.mp3");
 // MUSA
-const musiikki = new Audio("assets/sounds/musiikki.mp3");
+const musiikki = new Audio("assets/sounds/peli_musa.wav");
 
 function PlaySound(aani) 
 {
@@ -240,6 +242,8 @@ function PauseGame()
     document.getElementById("resumeBtn").hidden = false; // RESUME PÄÄLLE
     document.getElementById("pauseBtn").hidden = true; // PAUSE PIILOO
     document.getElementById("pauseMenuBtn").hidden = false; // MENU PÄÄLLE
+
+    PlaySound(aaniClick); // CLICK ÄÄNI
 }
 
 function ResumeGame()
@@ -255,6 +259,8 @@ function ResumeGame()
 
     document.getElementById("pauseMenu").hidden = true; // LOGO PIILOO
     document.getElementById("gameOver").hidden = true;  // GAME OVER PIILOO
+
+    PlaySound(aaniClick); // CLICK ÄÄNI
 }
 
 function QuitGame()
@@ -300,6 +306,8 @@ function ToMenu()
     document.getElementById("pauseMenu").hidden = true; // LOGO PIILOO
 
     if (currentItem !== null) currentItem.objekti.remove(); // POSIT VANHA ESINE JOSE SE ON OLEMAASSA
+
+    PlaySound(aaniClick); // CLICK ÄÄNI
 }
 
 function Joulu()
@@ -308,4 +316,6 @@ function Joulu()
     document.body.classList.toggle("joulu");
     document.getElementById("tausta").hidden = true; // JOULU TAUSTA PÄÄLLE
     document.getElementById("joulutausta").hidden = false; // JOULU TAUSTA PÄÄLLE
+
+    PlaySound(aaniClick); // CLICK ÄÄNI
 }
