@@ -207,7 +207,7 @@ document.addEventListener("keyup", (e) => {
 // ==================== ÄÄNI JUTTUJA =====================
 const aaniClick = new Audio("assets/sounds/clickSound.wav");
 const aaniScore = new Audio("assets/sounds/pointSound.wav");
-const aaniEnd  = new Audio("assets/sounds/loppu.mp3");
+const aaniEnd  = new Audio("assets/sounds/loppu.wav");
 const aaniWrong = new Audio("assets/sounds/osuma.wav");
 // MUSA
 const musiikki = new Audio("assets/sounds/peli_musa.wav");
@@ -227,8 +227,8 @@ function PlayMusic()
 
 function StopMusic()
 {
-    //musiikki.loop = false;
-    //musiikki.volume = 0.3;
+    musiikki.loop = false;
+    musiikki.volume = 0.3;
     musiikki.stop();
 }
 
@@ -305,8 +305,8 @@ function QuitGame()
 function EndGame()
 {
     tila = "over";
-    //StopMusic();
-    //PlaySound(aaniEnd);
+    StopMusic();
+    PlaySound(aaniEnd);
     //if (currentItem !== null) currentItem.objekti.remove(); // POSIT VANHA ESINE JOSE SE ON OLEMAASSA
    // document.getElementById("finalScore").textContent = score;
 
