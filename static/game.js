@@ -113,7 +113,7 @@ function ReduceLives()
     lives--;
     UpdateHealth();
     //document.getElementById("score").textContent = score;
-   // PlaySound(aaniScore);
+    PlaySound(aaniWrong);
 }
 
 function UpdateHealth()
@@ -208,6 +208,7 @@ document.addEventListener("keyup", (e) => {
 const aaniClick = new Audio("assets/sounds/clickSound.wav");
 const aaniScore = new Audio("assets/sounds/pointSound.wav");
 const aaniEnd  = new Audio("assets/sounds/loppu.mp3");
+const aaniWrong = new Audio("assets/sounds/osuma.wav");
 // MUSA
 const musiikki = new Audio("assets/sounds/peli_musa.wav");
 
