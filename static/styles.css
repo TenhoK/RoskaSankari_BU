@@ -11,7 +11,7 @@ body {
     overflow: hidden;
 
     background-image: url("assets/images/taustakuva.png");
-    background-size: cover;
+    background-size: 100%;
     background-position: center;
     background-repeat: no-repeat;
     background-attachment: fixed;
@@ -26,6 +26,14 @@ body {
 
 body.joulu {
     background-image: url("assets/images/joulutausta.png");
+    margin: 0;
+    /* poistaa selaimen oletusmarginaalin, jotta ei tule vierityspalkkia */
+    overflow: hidden;
+    background-size: 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    image-rendering: pixelated;
 }
 
 /* ---------- PELIKENTTÄ JA ROSKAT ---------- */
@@ -37,22 +45,22 @@ body.joulu {
     max-width: 700px;
     position: relative;
     overflow: hidden;      /* pilvet eivät näy kentän ulkopuolella */
-    margin: 0 auto;           /* centers the field */
+    margin: 0 auto;      
     border: none;
 }
 
 #taivas {
     position: fixed;
-    inset: 0;               /* covers the whole screen */
-    overflow: hidden;       /* clouds are clipped at the screen edges only */
+    inset: 0;              
+    overflow: hidden;       
     pointer-events: none;
-    z-index: 0;             /* behind items, bins and HUD */
+    z-index: 0;            
 }
 
 .item {
     position: absolute;
-    width: 64px;
-    height: 64px;
+    width: 84px;
+    height: 84px;
     object-fit: contain;
     image-rendering: pixelated;
     /* PIKSELIT PYSYY TERÄVIN */
@@ -115,7 +123,7 @@ body.joulu {
 }
 
 #pauseMenu .menu-btn img {
-    max-width: none;          /* otherwise the 18vh cap overrides the widths below */
+    max-width: none;         
 }
 
 #resumeBtn img      { width: 200px; }
@@ -189,13 +197,14 @@ body.joulu {
     max-width: 700px;   
     display: flex;
     justify-content: space-between; 
+    image-rendering: pixelated;
     gap: 0px;
     z-index: 2;
 }
 
 .bin {
     width: 15%;
-    max-width: 85px;
+    max-width: 96px;
     height: auto;
     image-rendering: pixelated;
 }
@@ -259,6 +268,20 @@ body.joulu {
 body.joulu #lumisade {
     display: block;           /* näkyy vain joulumodessa */
 }
+
+--------------JOULUMODE ROSKIKSET-------------
+
+.bin[data-tyyppi="Bio"]      { content: url("assets/images/bio_bin.png"); }
+.bin[data-tyyppi="Metalli"]  { content: url("assets/images/metal_bin.png"); }
+.bin[data-tyyppi="Muovi"]    { content: url("assets/images/plastic_bin.png"); }
+.bin[data-tyyppi="Kartonki"] { content: url("assets/images/paper_bin.png"); }
+.bin[data-tyyppi="Lasi"]     { content: url("assets/images/glass_bin.png"); }
+
+body.joulu .bin[data-tyyppi="Bio"]      { content: url("assets/images/bio_bin_joulu.png"); }
+body.joulu .bin[data-tyyppi="Metalli"]  { content: url("assets/images/metal_bin_joulu.png"); }
+body.joulu .bin[data-tyyppi="Muovi"]    { content: url("assets/images/plastic_bin_joulu.png"); }
+body.joulu .bin[data-tyyppi="Kartonki"] { content: url("assets/images/paper_bin_joulu.png"); }
+body.joulu .bin[data-tyyppi="Lasi"]     { content: url("assets/images/glass_bin_joulu.png"); }
 
 .lumihiutale {
     position: absolute;

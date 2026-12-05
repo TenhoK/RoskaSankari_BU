@@ -410,12 +410,27 @@ function ToMenu()
     PlaySound(aaniClick); // CLICK ÄÄNI
 }
 
+
+const ROSKIS_KUVAT = {
+    Bio:      "bio_bin",
+    Metalli:  "metal_bin",
+    Muovi:    "plastic_bin",
+    Kartonki: "paper_bin",
+    Lasi:     "glass_bin"
+};
+
 function Joulu()
 {
-    //document.getElementById("tekstilogo").hidden = false; // LOGO PIILOO
     document.body.classList.toggle("joulu");
-    document.getElementById("tausta").hidden = true; // JOULU TAUSTA PÄÄLLE
-    document.getElementById("joulutausta").hidden = false; // JOULU TAUSTA PÄÄLLE
+    const joulu = document.body.classList.contains("joulu");
+
+    document.getElementById("logo").src =
+        joulu ? "assets/images/roskasankari_joululogo.png" // <--- JOULUMODE PÄÄLLÄ
+              : "assets/images/roskasankari_logo.png";    // <--- JOULUMODE EI PÄÄLLÄ
+
+    document.getElementById("tekstilogo").src =
+        joulu ? "assets/images/roskasankari_teksti_logo_joulu.png" // <--- JOULUMODE PÄÄLLÄ
+              : "assets/images/roskasankari_teksti_logo.png"; // <--- JOULUMODE EI PÄÄLLÄ
 
     PlaySound(aaniClick); // CLICK ÄÄNI
 }
