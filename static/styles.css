@@ -33,8 +33,20 @@ body.joulu {
 #playfield {
     position: relative;
     height: 100vh;
-    /* KOKOIKKUAN KORKEUS, ENNEN OLI: 400px */
+    width: 100%;
+    max-width: 700px;
+    position: relative;
+    overflow: hidden;      /* pilvet eivät näy kentän ulkopuolella */
+    margin: 0 auto;           /* centers the field */
     border: none;
+}
+
+#taivas {
+    position: fixed;
+    inset: 0;               /* covers the whole screen */
+    overflow: hidden;       /* clouds are clipped at the screen edges only */
+    pointer-events: none;
+    z-index: 0;             /* behind items, bins and HUD */
 }
 
 .item {
@@ -89,7 +101,7 @@ body.joulu {
 .menu-btn img {
     display: block;
     width: 220px;
-    max-width: 18vh;
+    max-width: 20vh;
     image-rendering: pixelated;
     transition: transform 0.1s;
 }
@@ -102,11 +114,20 @@ body.joulu {
     transform: scale(0.96);
 }
 
+#pauseMenu .menu-btn img {
+    max-width: none;          /* otherwise the 18vh cap overrides the widths below */
+}
+
+#resumeBtn img      { width: 200px; }
+#pauseRestartBtn img { width: 220px; }
+#pauseMenuBtn img   { width: 220px; }
+
 /* Aloita nappi alkunäkymässä */
 #startBtn {
     position: absolute;
     left: 50%;
     top: 55%;
+    image-rendering: pixelated;
     transform: translateX(-50%);
 }
 
@@ -127,13 +148,13 @@ body.joulu {
 }
 
 #pauseBtn img {
-    width: 120px;
+    width: 84px;
 }
 
 #elamat {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
 }
 
 #elamat img {
@@ -152,7 +173,7 @@ body.joulu {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 16px;
+    gap: 5px;
     background: rgba(0, 0, 0, 0.5);
     z-index: 20;
 }
@@ -165,20 +186,38 @@ body.joulu {
     transform: translateX(-50%);
     bottom: 0;
     width: 100%;
-    max-width: 700px;
+    max-width: 700px;   
     display: flex;
-    justify-content: space-evenly;
+    justify-content: space-between; 
     gap: 0px;
     z-index: 2;
 }
 
 .bin {
     width: 15%;
-    max-width: 80px;
+    max-width: 85px;
     height: auto;
     image-rendering: pixelated;
 }
 
+.bin.oikein {
+    animation: bin-tarisee 0.4s ease-in-out;
+    filter: drop-shadow(0 0 10px #4fcf4f);
+}
+
+.bin.vaarin {
+    animation: bin-tarisee 0.4s ease-in-out;
+    filter: drop-shadow(0 0 10px red);
+}
+
+@keyframes bin-tarisee {
+    0%   { transform: translateX(0) rotate(0); }
+    20%  { transform: translateX(-6px) rotate(-4deg); }
+    40%  { transform: translateX(6px) rotate(4deg); }
+    60%  { transform: translateX(-4px) rotate(-2deg); }
+    80%  { transform: translateX(4px) rotate(2deg); }
+    100% { transform: translateX(0) rotate(0); }
+}
 
 /* ---------- ANIMAATIOT LOGOILLE + TULEVALLE JOULUMODELLE---------- */
 
@@ -274,11 +313,6 @@ body.joulu #lumisade {
     /* PIILOON HIIRTÄ KÄYTTÄVILLÄ */
 }
 
-#playfield {
-    position: relative;
-    overflow: hidden;      /* pilvet eivät näy kentän ulkopuolella */
-}
-
 .pilvi {
     position: absolute;
     left: 100%;            /* aloittaa kentän oikean reunan takaa */
@@ -295,4 +329,24 @@ body.joulu #lumisade {
 
 .item {
     z-index: 1;            /* esineet pilvien edessä */
+}
+
+.popup {
+    position: fixed;
+    left: 50%;
+    top: 30%;
+    width: 40vh;
+    max-width: 80%;
+    image-rendering: pixelated;
+    pointer-events: none;     
+    z-index: 12;             
+    animation: popup-nayta 1.5s ease-out forwards;
+}
+
+@keyframes popup-nayta {
+    0%   { transform: translate(-50%, -50%) scale(0);    opacity: 0; }
+    20%  { transform: translate(-50%, -50%) scale(1.15); opacity: 1; }
+    30%  { transform: translate(-50%, -50%) scale(1);    opacity: 1; }
+    80%  { transform: translate(-50%, -50%) scale(1);    opacity: 1; }
+    100% { transform: translate(-50%, -60%) scale(1);    opacity: 0; }
 }

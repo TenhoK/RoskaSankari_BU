@@ -3,20 +3,35 @@
 // ITEMS
 const items = [
     {nimi: "Banaani",       tyyppi: "Bio",      kuva: "banaani.png"},
+    {nimi: "Kalanruoto",    tyyppi: "Bio",      kuva: "kalanruoto.png"},
     {nimi: "Omena",         tyyppi: "Bio",      kuva: "omenankota.png"},
     {nimi: "Vesimeloni",    tyyppi: "Bio",      kuva: "vesimeloni.png"},
+    {nimi: "Syotyomena",    tyyppi: "Bio",      kuva: "syotyomena.png"},
+    {nimi: "Pizza",         tyyppi: "Bio",      kuva: "pizza.png"},
     {nimi: "Tolkki",        tyyppi: "Metalli",  kuva: "tolkki.png"},
     {nimi: "Korkki",        tyyppi: "Metalli",  kuva: "pullonkorkki.png"},
     {nimi: "Metallipurkki", tyyppi: "Metalli",  kuva: "metallipurkki.png"},
+    {nimi: "Ruuvi",         tyyppi: "Metalli",  kuva: "ruuvi.png"},
+    {nimi: "Klemmari",      tyyppi: "Metalli",  kuva: "klemmari.png"},
+    {nimi: "Lappari",       tyyppi: "Metalli",  kuva: "lappari.png"},
     {nimi: "Pahvilaatikko", tyyppi: "Kartonki", kuva: "pahvilaatikko.png"},
     {nimi: "Kananmunakenno",tyyppi: "Kartonki", kuva: "kananmunakenno.png"},
     {nimi: "Paperipussi",   tyyppi: "Kartonki", kuva: "paperipussi.png"},
+    {nimi: "Muropaketti",   tyyppi: "Kartonki", kuva: "muropaketti.png"},
+    {nimi: "Appelsiinimehu",tyyppi: "Kartonki", kuva: "appelsiinimehu.png"},
+    {nimi: "Pizzalaatikko", tyyppi: "Kartonki", kuva: "pizzalaatikko.png"},
     {nimi: "Lasipullo",     tyyppi: "Lasi",     kuva: "lasipullo.png"},
     {nimi: "Lasipullo2",    tyyppi: "Lasi",     kuva: "lasipullo2.png"},
     {nimi: "Lasipullo3",    tyyppi: "Lasi",     kuva: "lasipullo3.png"},
+    {nimi: "Lasikulho",     tyyppi: "Lasi",     kuva: "lasikulho.png"},
+    {nimi: "Rikkinainen",   tyyppi: "Lasi",     kuva: "rikkinainenlasi.png"},
+    {nimi: "Mittalasi",     tyyppi: "Lasi",     kuva: "mittalasi.png"},
     {nimi: "Muovipussi",    tyyppi: "Muovi",    kuva: "muovipussi.png"},
     {nimi: "Muovipullo",    tyyppi: "Muovi",    kuva: "muovipullo.png"},
-    {nimi: "Jugurttipurkki",tyyppi: "Muovi",    kuva: "jugurttipurkki.png"}
+    {nimi: "Jugurttipurkki",tyyppi: "Muovi",    kuva: "jugurttipurkki.png"},
+    {nimi: "Sipsipussi",    tyyppi: "Muovi",    kuva: "sipsipussi.png"},
+    {nimi: "Shampoopullo",  tyyppi: "Muovi",    kuva: "shampoopullo.png"},
+    {nimi: "Pilli",         tyyppi: "Muovi",    kuva: "pilli.png"}
 ];
 
 // PELI YLEISII JUTTUTUI..
@@ -50,6 +65,7 @@ function StartGame()
     tila = "playing"; // PISTETÄÄ PELI TILA PÄÄLLE
     score = 0; // PISTEET NOLLAAN
     lives = 3;
+    NollaaPutki();   
 
     UpdateHud();
     SpawnItem();
@@ -66,6 +82,7 @@ function StartGame()
 function SpawnPilvi()
 {
     const field = document.getElementById("playfield");
+    const taivas = document.getElementById("taivas"); 
 
     const pilvi = document.createElement("img");
     pilvi.src = "assets/images/pilvi.png";
@@ -75,12 +92,55 @@ function SpawnPilvi()
     pilvi.style.width = (120 * koko) + "px";
     pilvi.style.top = Math.random() * (field.clientHeight * 0.4) + "px";
     pilvi.style.animationDuration = (15 + Math.random() * 15) + "s";
-    field.appendChild(pilvi);
+    taivas.appendChild(pilvi); 
 
     pilvi.addEventListener("animationend", () => pilvi.remove());
 }
 
 setInterval(SpawnPilvi, 4000);   // UUSI PILVI 4 SEKUNNIN VÄLEIN
+
+// ========== POPUPIT ============
+function NaytaPopup(kuva, kesto = 1.5)
+{
+    document.querySelectorAll(".popup").forEach(p => p.remove());
+
+    const popup = document.createElement("img");
+    popup.src = "assets/images/" + kuva;
+    popup.className = "popup";
+    popup.style.animationDuration = kesto + "s";
+    document.body.appendChild(popup);
+
+    popup.addEventListener("animationend", () => popup.remove());
+}
+
+// ========== PUTKI ============
+let oikeinPutki = 0;
+let ensimmainenOikein = true;
+
+const PUTKI_RAJAT = [5, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100];
+
+function OikeaVastaus()
+{
+    oikeinPutki++;
+
+    if (ensimmainenOikein) {
+        ensimmainenOikein = false;
+        NaytaPopup("ensimmainen_oikein.png");
+    } else if (PUTKI_RAJAT.includes(oikeinPutki)) {
+        NaytaPopup("putki_" + oikeinPutki + ".png", oikeinPutki >= 50 ? 2.5 : 1.5);
+    }
+}
+
+function VaaraVastaus()
+{
+    oikeinPutki = 0;   //<-------VÄÄRÄ VASTAUS NOLLAAN PUTKEN----->//
+}
+
+function NollaaPutki()
+{
+    oikeinPutki = 0;
+    ensimmainenOikein = true;
+}
 
 function SpawnItem()
 {
@@ -111,6 +171,7 @@ function AddScore()
     score++;
     document.getElementById("score").textContent = score;
     PlaySound(aaniScore);
+    OikeaVastaus(); 
 }
 
 function ReduceLives()
@@ -119,6 +180,7 @@ function ReduceLives()
     UpdateHealth();
     //document.getElementById("score").textContent = score;
     PlaySound(aaniWrong);
+    VaaraVastaus(); 
 }
 
 function UpdateHealth()
