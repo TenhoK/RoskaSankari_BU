@@ -420,7 +420,7 @@ const ROSKIS_KUVAT = {
 };
 
 function Joulu()
-{
+{   document.body.classList.remove("avaruus");
     document.body.classList.toggle("joulu");
     const joulu = document.body.classList.contains("joulu");
 
@@ -433,6 +433,57 @@ function Joulu()
               : "assets/images/roskasankari_teksti_logo.png"; // <--- JOULUMODE EI PÄÄLLÄ
 
     PlaySound(aaniClick); // CLICK ÄÄNI
+}
+
+
+// ========== LUMISADE ============
+
+const LUMIHIUTALEET = [
+    "lumihiutale.png",
+    "lumihiutale2.png",
+    "lumihiutale3.png",
+    "lumihiutale4.png",
+];
+
+const KOOT = [16, 24, 32];   // LUMIHIUTALEEN KOKO PIXELEINÄ
+
+function LuoLumisade(maara = 60)
+{
+    const container = document.getElementById("lumisade");
+
+    for (let i = 0; i < maara; i++)
+    {
+        const f = document.createElement("div");
+        f.className = "lumihiutale";
+
+        // RANDOM LUMIHIUTALE KUVA LISTASTA
+        const kuva = LUMIHIUTALEET[Math.floor(Math.random() * LUMIHIUTALEET.length)];
+        f.style.backgroundImage = "url('assets/images/" + kuva + "')";
+
+        // RANDOM KOKO LUMIHIUTALEELLE KOOT LISTASTA
+        const koko = KOOT[Math.floor(Math.random() * KOOT.length)];
+        f.style.width = koko + "px";
+        f.style.height = koko + "px";
+
+        f.style.left = Math.random() * 100 + "%";
+        f.style.animationDuration = (5 + Math.random() * 8) + "s";
+        f.style.animationDelay = (-Math.random() * 13) + "s";
+        f.style.setProperty("--drift", (Math.random() * 80 - 40) + "px");
+
+        container.appendChild(f);
+    }
+}
+
+LuoLumisade();
+
+// ========== AVARUUSMODE ===========
+
+const ufo = document.getElementById("avaruusalus");
+if (ufo) {
+    ufo.addEventListener("click", () => {
+        document.body.classList.remove("joulu");
+        document.body.classList.add("avaruus");
+    });
 }
 
 // ========== TULOKSET (JSON) ============
