@@ -42,6 +42,11 @@ let score = 0;              // PISTEET
 let lives = 3;             // ElÄMÄT
 const keys = { left: false, right: false, down: false }; // NÄPPÄIMET VASEN JA OIKEE
 
+// SANKARI LIIKKUMIS JUTTUI
+const sankariPaalla = false; // JOS TÄÄ TRUE NIIN SANKARI MODE PÄÄLLÄ
+const sankari = { el: null, x: 0, y: 0, w: 64, h: 80, vx: 0, vy: 0, onGround: false };
+const keysMove = { left: false, right: false, jump: false };
+
 function StartGame()
 {
     if (currentItem !== null) currentItem.objekti.remove(); // POSIT VANHA ESINE JOS SE ON OLEMASSA 
@@ -68,7 +73,8 @@ function StartGame()
     NollaaPutki();   
 
     UpdateHud();
-    SpawnItem();
+    if (!sankariPaalla) SpawnItem();
+    if (sankariPaalla) AlustaSankari();
     PlayMusic();
     UpdateHealth();
 
@@ -122,20 +128,21 @@ const PUTKI_RAJAT = [5, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100];
 function OikeaVastaus()
 {
     oikeinPutki++;
+    //if (!sankariPaalla) PlaySound(aaniScore); // SCORE ÄÄNI
 
-    PlaySound(aaniScore); // SCORE ÄÄNI
-
-    if (ensimmainenOikein) {
+    if (ensimmainenOikein) 
+    {
         ensimmainenOikein = false;
         NaytaPopup("ensimmainen_oikein.png");
-    } else if (PUTKI_RAJAT.includes(oikeinPutki)) {
+    } 
+    else if (PUTKI_RAJAT.includes(oikeinPutki)) {
         NaytaPopup("putki_" + oikeinPutki + ".png", oikeinPutki >= 50 ? 2.5 : 1.5);
     }
 }
 
 function VaaraVastaus()
 {
-    oikeinPutki = 0;   //<-------VÄÄRÄ VASTAUS NOLLAAN PUTKEN----->//
+    oikeinPutki = 0;   // VÄÄRÄ VASTAUS NOLLAAN PUTKEN
 }
 
 function NollaaPutki()
@@ -172,7 +179,7 @@ function AddScore()
 {
     score++;
     document.getElementById("score").textContent = score;
-    PlaySound(aaniScore);
+    if (!sankariPaalla) PlaySound(aaniScore);
     OikeaVastaus(); 
 }
 
@@ -200,6 +207,14 @@ function GameLoop(aika) // PELI LOOPPI
     lastTime = aika;
 
     const field = document.getElementById("playfield");
+
+    if (sankariPaalla)
+    {
+        PaivitaSankari(Math.min(time, 0.033));
+        PaivitaSankariItemit(Math.min(time, 0.033));
+        requestAnimationFrame(GameLoop);
+        return;
+    }
 
     const nopeus = 150 + score * 5;          // LASKEE PUTOAMISNOPEUDEN
     const sivuNopeus = nopeus * 3;           // LASKEE SIVUTTAISNOPEUDEN
@@ -535,4 +550,180 @@ function LataaJson()
 }
 
 document.getElementById("tallennaBtn").addEventListener("click", TallennaTulos);
-document.getElementById("lataaBtn").addEventListener("click", LataaJson);
+//document.getElementById("lataaBtn").addEventListener("click", LataaJson);
+
+
+
+// ========== SANKARI-MODE (omat näppäimet, ei sekoitu vanhoihin) ==========
+//const keysMove = { left: false, right: false, jump: false };
+//let sankariPaalla = true;   // vaihda true/false testataksesi
+//const sankariPaalla = true;
+//const sankari = { el: null, x: 0, y: 0, w: 64, h: 80, vx: 0, vy: 0, onGround: false };
+
+function AlustaSankari()
+{
+    const field = document.getElementById("playfield");
+    document.getElementById("bins").hidden = true; // RODET PIILOO
+    //const sankariPaalla = true;
+
+    // varmista että kenttä toimii absolute-sijoittelun pohjana
+    if (getComputedStyle(field).position === "static") field.style.position = "relative";
+
+    if (!sankari.el)
+    {
+        sankari.el = document.createElement("img");
+        sankari.el.src = "assets/images/roskasankari_logo.png";   // <-- tarkista tiedostonimi!
+        sankari.el.style.cssText = "position:absolute;z-index:50;pointer-events:none;";
+        sankari.el.style.width = sankari.w + "px";
+        sankari.el.style.height = sankari.h + "px";
+    }
+    if (!sankari.el.isConnected) field.appendChild(sankari.el);   // lisää uudelleen jos kenttä tyhjennettiin
+    sankari.el.hidden = false;
+
+    // spawn ilmaan -> putoaa maahan
+    sankari.x = field.clientWidth / 2 - sankari.w / 2;
+    sankari.y = 0;
+    sankari.vx = 0;
+    sankari.vy = 0;
+    sankari.onGround = false;
+
+    // piirrä heti, ettei odoteta seuraavaa framea
+    sankari.el.style.left = sankari.x + "px";
+    sankari.el.style.top = sankari.y + "px";
+}
+
+function PaivitaSankari(time)
+{
+    if (!sankariPaalla) return;
+
+    const field = document.getElementById("playfield");
+    const lattia = field.clientHeight - 20;   // 20 = maan paksuus px, säädä taustakuvan mukaan
+
+    const dir = (keysMove.right ? 1 : 0) - (keysMove.left ? 1 : 0);
+    sankari.vx = dir * 320;
+
+    if (keysMove.jump && sankari.onGround) sankari.vy = -800;
+
+    sankari.vy += 2200 * time;                 // painovoima
+    sankari.x += sankari.vx * time;
+    sankari.y += sankari.vy * time;
+
+    if (sankari.y + sankari.h >= lattia)       // maa
+    {
+        sankari.y = lattia - sankari.h;
+        sankari.vy = 0;
+        sankari.onGround = true;
+    }
+    else sankari.onGround = false;
+
+    sankari.x = Math.max(0, Math.min(field.clientWidth - sankari.w, sankari.x));
+
+    sankari.el.style.left = sankari.x + "px";
+    sankari.el.style.top = sankari.y + "px";
+    if (dir !== 0) sankari.el.style.transform = "scaleX(" + dir + ")";
+}
+
+// ========== SANKARI-MODE: PUTOAVAT ITEMIT ==========
+let sankariItems = [];
+let spawnAjastin = 0;
+const ITEM_KOKO = 48;
+
+function SpawnSankariItem()
+{
+    if (!sankariPaalla) return;
+
+    const field = document.getElementById("playfield");
+    const item = items[Math.floor(Math.random() * items.length)];
+
+    const el = document.createElement("img");
+    el.className = "item";
+    el.src = "assets/images/" + item.kuva;
+    el.style.position = "absolute";
+    el.style.width = ITEM_KOKO + "px";
+    el.style.height = ITEM_KOKO + "px";
+    el.style.pointerEvents = "none";
+    field.appendChild(el);
+
+    const x = Math.random() * (field.clientWidth - ITEM_KOKO);
+    sankariItems.push({ el: el, x: x, y: -ITEM_KOKO });
+}
+
+function TyhjennaSankariItemit()
+{
+    for (const it of sankariItems) it.el.remove();
+    sankariItems = [];
+    spawnAjastin = 0;
+}
+
+function PaivitaSankariItemit(time)
+{
+    if (!sankariPaalla) return;
+
+    const field = document.getElementById("playfield");
+    const lattia = field.clientHeight - 20;   // sama kuin PaivitaSankarissa
+
+    // uusi item tasaisin väliajoin, tihenee pisteiden myötä
+    spawnAjastin -= time;
+    if (spawnAjastin <= 0)
+    {
+        SpawnSankariItem();
+        spawnAjastin = Math.max(0.6, 1.5 - score * 0.02);
+    }
+
+    const nopeus = 150 + score * 5;
+
+    for (let i = sankariItems.length - 1; i >= 0; i--)
+    {
+        const it = sankariItems[i];
+        it.y += nopeus * time;
+
+        // OSUUKO CHARACTERIIN
+        const osuu = it.x < sankari.x + sankari.w && it.x + ITEM_KOKO > sankari.x &&
+                     it.y < sankari.y + sankari.h && it.y + ITEM_KOKO > sankari.y;
+
+        if (osuu)
+        {
+            AddScore();
+            it.el.remove();
+            sankariItems.splice(i, 1);
+            continue;
+        }
+
+        // ehti maahan
+        if (it.y + ITEM_KOKO >= lattia)
+        {
+            ReduceLives();
+            it.el.remove();
+            sankariItems.splice(i, 1);
+
+            if (lives <= 0) { EndGame(); return; }
+            continue;
+        }
+
+        it.el.style.left = it.x + "px";
+        it.el.style.top = it.y + "px";
+    }
+}
+
+// Näppäimet (erillinen kuuntelija, ei koske vanhoihin)
+function SankariNappain(e, arvo)
+{
+    if (!sankariPaalla) return;
+    switch (e.code)
+    {
+        case "ArrowLeft":
+        case "KeyA":
+            keysMove.left = arvo; break;
+        case "ArrowRight":
+        case "KeyD":
+            keysMove.right = arvo; break;
+        case "ArrowUp":
+        case "KeyW":
+        case "Space":
+            keysMove.jump = arvo;
+            e.preventDefault();   // ettei välilyönti scrollaa sivua
+            break;
+    }
+}
+document.addEventListener("keydown", (e) => SankariNappain(e, true));
+document.addEventListener("keyup", (e) => SankariNappain(e, false));
