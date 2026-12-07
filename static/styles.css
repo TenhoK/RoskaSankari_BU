@@ -43,18 +43,17 @@ body.joulu {
     height: 100vh;
     width: 100%;
     max-width: 700px;
-    position: relative;
     overflow: hidden;      /* pilvet eivät näy kentän ulkopuolella */
-    margin: 0 auto;      
+    margin: 0 auto;
     border: none;
 }
 
 #taivas {
     position: fixed;
-    inset: 0;              
-    overflow: hidden;       
+    inset: 0;
+    overflow: hidden;
     pointer-events: none;
-    z-index: 0;            
+    z-index: 0;
 }
 
 .item {
@@ -71,7 +70,7 @@ body.joulu {
 #logo {
     /* sankari */
     position: absolute;
-    left: 49%;
+    left: 48.5%;
     top: 25%;
     transform: translate(-50%, -50%);
     width: 25vh;
@@ -87,7 +86,7 @@ body.joulu {
     /* ROSKASANKARI-teksti */
     position: absolute;
     left: 50%;
-    top: 40%;
+    top: 39.2%;
     transform: translate(-50%, -50%);
     width: 45vh;
     max-width: 90%;
@@ -108,27 +107,19 @@ body.joulu {
 
 .menu-btn img {
     display: block;
-    width: 220px;
-    max-width: 20vh;
-    image-rendering: pixelated;
-    transition: transform 0.1s;
+    width: 120px;
+    max-width: 25vh;
+    image-rendering: auto;
+    transition: transform 0.01s;
 }
 
 .menu-btn:hover img {
-    transform: scale(1.06);
+    transform: scale(1.20);
 }
 
 .menu-btn:active img {
-    transform: scale(0.96);
+    transform: scale(0.92);
 }
-
-#pauseMenu .menu-btn img {
-    max-width: none;         
-}
-
-#resumeBtn img      { width: 200px; }
-#pauseRestartBtn img { width: 220px; }
-#pauseMenuBtn img   { width: 220px; }
 
 /* Aloita nappi alkunäkymässä */
 #startBtn {
@@ -141,7 +132,7 @@ body.joulu {
 
 /* ---------- HUD pisteet + taukonappi ---------- */
 
-#hud {
+#hud { /* PISTEET, PIXELART FONTTI JA SEN ASETUKSET */
     position: fixed;
     top: 12px;
     left: 16px;
@@ -149,14 +140,19 @@ body.joulu {
     display: flex;
     align-items: center;
     gap: 16px;
-    font-size: 24px;
-    font-weight: 700;
+    font-family: "Press Start 2P", monospace;
+    font-size: 16px;
+    font-weight: normal;
     color: white;
-    text-shadow: 2px 2px 0 #1f2a2e;
+    text-shadow:
+        2px 0 0 #1f2a2e, -2px 0 0 #1f2a2e,
+        0 2px 0 #1f2a2e, 0 -2px 0 #1f2a2e,
+        2px 2px 0 #1f2a2e, -2px -2px 0 #1f2a2e,
+        2px -2px 0 #1f2a2e, -2px 2px 0 #1f2a2e;
 }
 
 #pauseBtn img {
-    width: 84px;
+    width: 120px;
 }
 
 #elamat {
@@ -181,9 +177,34 @@ body.joulu {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 5px;
-    background: rgba(0, 0, 0, 0.5);
+    gap: 0px;                                    /* väli nappien välillä */
+    backdrop-filter: blur(4px) brightness(0.5);  /* TAUSTA SUMEAKSI PAUSEMENUSSA */
+    -webkit-backdrop-filter: blur(4px) brightness(0.5); /* SAFARIA VARTEN, JOTTA SUMEUS NÄKYY MYÖS MACBOOKILLA / iPHONELLA ELI ESIM JUST TENHOLLA */
+    image-rendering: pixelated;
     z-index: 20;
+}
+
+/* Kaikilla valikon napeilla sama KORKEUS, leveys tulee kuvan omasta muodosta.
+   Pidempi teksti = leveämpi nappi, mutta kirjaimet pysyvät samankokoisina. */
+#pauseMenu .menu-btn img,
+#gameOver .menu-btn img {
+    height: 64px;
+    width: auto;
+    max-width: none;
+}
+
+/* ---------- JOULUKUVAT NAPEISSA ---------- */
+
+.menu-btn .joulukuva {
+    display: none;
+}
+
+body.joulu .menu-btn .normaali {
+    display: none;
+}
+
+body.joulu .menu-btn .joulukuva {
+    display: block;
 }
 
 /* ---------- ROSKIKSET ---------- */
@@ -194,9 +215,9 @@ body.joulu {
     transform: translateX(-50%);
     bottom: 0;
     width: 100%;
-    max-width: 700px;   
+    max-width: 700px;
     display: flex;
-    justify-content: space-between; 
+    justify-content: space-between;
     image-rendering: pixelated;
     gap: 0px;
     z-index: 2;
@@ -269,7 +290,7 @@ body.joulu #lumisade {
     display: block;           /* näkyy vain joulumodessa */
 }
 
---------------JOULUMODE ROSKIKSET-------------
+/* -------------- JOULUMODE ROSKIKSET ------------- */
 
 .bin[data-tyyppi="Bio"]      { content: url("assets/images/bio_bin.png"); }
 .bin[data-tyyppi="Metalli"]  { content: url("assets/images/metal_bin.png"); }
@@ -294,11 +315,12 @@ body.joulu .bin[data-tyyppi="Lasi"]     { content: url("assets/images/glass_bin_
 }
 
 @keyframes lumisade-putoaa {
-    from { transform: translate(0, 0); }
-    to   { transform: translate(var(--drift, 0px), 110vh); }
+    from { transform: translate(0, 0) rotate(0deg); }
+    to   { transform: translate(var(--drift, 0px), 110vh) rotate(var(--spin, 0deg)); }
 }
 
 /* ---------- LIIKUTUSNAPIT (TESTI: NÄKYY MYÖS KONEELLA) ---------- */
+
 .mobiili-btn {
     display: block;
     position: fixed;
@@ -330,18 +352,25 @@ body.joulu .bin[data-tyyppi="Lasi"]     { content: url("assets/images/glass_bin_
 
 @media (pointer: fine) {
     .mobiili-btn {
-        display: none;
+        display: none;      /* PIILOON HIIRTÄ KÄYTTÄVILLÄ */
     }
-
-    /* PIILOON HIIRTÄ KÄYTTÄVILLÄ */
 }
+
+@media (max-width: 300px) {  /* JOTTA NAPIT EIVÄT OLE LIIAN ISOT PUHELIMELLA PELATESSA */
+    #pauseMenu .menu-btn img,
+    #gameOver .menu-btn img {
+        height: 40px;
+    }
+}
+
+/* ---------- PILVET ---------- */
 
 .pilvi {
     position: absolute;
-    left: 100%;            /* aloittaa kentän oikean reunan takaa */
+    left: 100%;          
     width: 120px;
     z-index: 0;
-    pointer-events: none;  /* ei estä pelaamista */
+    pointer-events: none;  /* EI VAIKUTA PELAAMISEEN */
     animation: pilviLiike linear forwards;
 }
 
@@ -354,15 +383,17 @@ body.joulu .bin[data-tyyppi="Lasi"]     { content: url("assets/images/glass_bin_
     z-index: 1;            /* esineet pilvien edessä */
 }
 
+/* ---------- POPUP ---------- */
+
 .popup {
     position: fixed;
     left: 50%;
     top: 30%;
-    width: 40vh;
-    max-width: 80%;
+    width: 30vh;
+    max-width: 40%;
     image-rendering: pixelated;
-    pointer-events: none;     
-    z-index: 12;             
+    pointer-events: none;
+    z-index: 12;
     animation: popup-nayta 1.5s ease-out forwards;
 }
 
@@ -372,4 +403,72 @@ body.joulu .bin[data-tyyppi="Lasi"]     { content: url("assets/images/glass_bin_
     30%  { transform: translate(-50%, -50%) scale(1);    opacity: 1; }
     80%  { transform: translate(-50%, -50%) scale(1);    opacity: 1; }
     100% { transform: translate(-50%, -60%) scale(1);    opacity: 0; }
+}
+
+/* ---------- AVARUUSTEEMA ---------- */
+
+body.avaruus {
+    background-image: url("assets/images/kuutausta.png");
+}
+
+body.avaruus #logo {
+    content: url("assets/images/roskasankarikuu.png");
+}
+
+body.avaruus .bin {
+    width: 80px;
+    max-width: 80px;    
+}
+body.avaruus .bin[data-tyyppi="Bio"]      { content: url("assets/images/bio_bin_avaruus.png"); }
+body.avaruus .bin[data-tyyppi="Metalli"]  { content: url("assets/images/metal_bin_avaruus.png"); }
+body.avaruus .bin[data-tyyppi="Muovi"]    { content: url("assets/images/plastic_bin_avaruus.png"); }
+body.avaruus .bin[data-tyyppi="Kartonki"] { content: url("assets/images/paper_bin_avaruus.png"); }
+body.avaruus .bin[data-tyyppi="Lasi"]     { content: url("assets/images/glass_bin_avaruus.png"); }
+
+/* ROSKAT KELLUU */
+body.avaruus .item {
+    animation: kellunta 4s ease-in-out infinite alternate;
+}
+@keyframes kellunta {
+    from { rotate: -14deg; }
+    to   { rotate: 14deg; }
+}
+
+/* PILVET EI NÄKYVILLÄ AVARUUS TILASSA */
+
+body.avaruus .pilvi {
+    visibility: hidden;
+}
+
+/* ---------- AVARUUSALUS ---------- */
+#avaruusalus {
+    position: fixed;
+    top: 3vh;
+    right: 3vw;
+    width: 144px;             
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+    z-index: 5;               
+    animation: ufo-leijuu 3s ease-in-out infinite alternate;
+}
+
+body.avaruus #avaruusalus,
+body.joulu #avaruusalus {
+    display: none;
+}
+
+#avaruusalus img {
+    display: block;
+    width: 100%;
+    image-rendering: pixelated;
+}
+
+#avaruusalus:hover img  { filter: brightness(1.3) drop-shadow(0 0 8px #6cf0f0); }
+#avaruusalus:active img { filter: brightness(0.9); }
+
+@keyframes ufo-leijuu {
+    from { transform: translateY(0); }
+    to   { transform: translateY(1.5vh); }
 }

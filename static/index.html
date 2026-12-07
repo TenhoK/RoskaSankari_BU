@@ -3,29 +3,33 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Roskasankari</title>
+    <title>ROSKASANKARI</title>
     <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/x-icon" href="assets/images/roskasankari.ico?v=2"> <!-- VÄLILEHDESSÄ NÄKYY ROSKASANKARIN LOGO -->
+    <link rel="preconnect" href="https://fonts.googleapis.com"> <!-- PISTEILLE OMA PIXELART FONTTI -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> 
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 </head>
 
 <body>
-    <img id="logo" src="assets/images/roskasankari_logo.png" alt="Roskasankari logo">
-    <img id="tekstilogo" src="assets/images/roskasankari_teksti_logo.png" alt="Roskasankari tekstilogo">
-    <!--  <img id="tausta" src="assets/images/taustakuva.png" alt="Taustakuva"> -->
-    <!-- <img id="joulutausta" src="assets/images/joulutausta.png" alt="Joulu Taustakuva"> -->
+    <img id="logo" src="assets/images/roskasankari_logo.png" alt="Roskasankari logo"> <!-- ROSKASANKARI MASKOTTI LOGO -->
+    <img id="tekstilogo" src="assets/images/roskasankari_teksti_logo.png" alt="Roskasankari tekstilogo"> <!-- ROSKASANKARIN TEKSTILOGO -->
 
     <button id="startBtn" class="menu-btn" type="button">
-        <img src="assets/images/aloita.png" alt="Aloita peli"> <!-- ALOITA BUTTON -->
+        <img class="normaali" src="assets/images/aloita.png" alt="Aloita peli"> <!-- ALOITA BUTTON -->
+        <img class="joulukuva" src="assets/images/aloita_joulu.png" alt="Aloita peli">
     </button>
 
-    <button id="christmasBtn" class="menu-btn" type="button">
-        <img src="assets/images/joulumode.png" alt="joulumode"> <!-- JOULUMODE BUTTON -->
+    <button id="christmasBtn" class="menu-btn" type="button">   
+        <img class="normaali" src="assets/images/joulumode.png" alt="joulumode"> <!-- JOULUMODE BUTTON -->
+        <img class="joulukuva" src="assets/images/joulumode.png" alt="joulumode">
     </button>
 
     <button id="vasenBtn" class="mobiili-btn" type="button">
-    <img src="assets/images/nuoli_vasen.png" alt="Vasen">
+    <img src="assets/images/nuoli_vasen.png" alt="Vasen"> <!-- MOBIILIVERSION NUOLET ROSKIEN LIIKUTTAMISTA VARTEN -->
     </button>
     <button id="oikeaBtn" class="mobiili-btn" type="button">
-    <img src="assets/images/nuoli_oikea.png" alt="Oikea">
+    <img src="assets/images/nuoli_oikea.png" alt="Oikea"> <!-- MOBIILIVERSION NUOLET ROSKIEN LIIKUTTAMISTA VARTEN -->
     </button>
    
     <div id="bins" hidden> <!-- ROSKIKSET -->
@@ -36,7 +40,7 @@
         <img class="bin" data-tyyppi="Lasi" src="assets/images/glass_bin.png" alt="Lasi">
     </div>
 
-        <div id="hud" hidden>
+        <div id="hud" hidden> <!-- PELIN HUDI, JOKA SISÄLTÄÄ PISTEET JA ELÄMÄT -->
             <div>Pisteet: <span id="score">0</span></div>
             <div id="elamat">
                 <img id="health1" src="assets/images/elama1.png" alt="Elämä">
@@ -44,49 +48,60 @@
                 <img id="health3" src="assets/images/elama3.png" alt="Elämä">
             </div>
             <button id="pauseBtn" class="menu-btn" type="button">
-                <img src="assets/images/pause.png" alt="Tauko">
+                <img class="normaali" src="assets/images/pause.png" alt="Tauko">
+                <img class="joulukuva" src="assets/images/pause_joulu.png" alt="Pause">
             </button>
         </div>
 
     <div id="pauseMenu" hidden> <!-- TAUKOVALIKKO -->
         <button id="resumeBtn" class="menu-btn" type="button">
-            <img src="assets/images/jatka_pelia.png" alt="Jatka peliä">
+            <img class="normaali" src="assets/images/jatka_pelia.png" alt="Jatka peliä">
+            <img class="joulukuva" src="assets/images/jatka_pelia_joulu.png" alt="Jatka peliä">
         </button>
         <button id="quitBtn" class="menu-btn" type="button">
-            <img src="assets/images/lopeta.png" alt="Lopeta peli">
+            <img class="normaali" src="assets/images/lopeta.png" alt="Lopeta peli">
+            <img class="joulukuva" src="assets/images/lopeta_joulu.png" alt="Lopeta peli">
         </button>
         <button id="pauseRestartBtn" class="menu-btn" type="button">
-            <img src="assets/images/pelaa_uudelleen.png" alt="Pelaa uudelleen">
+            <img class="normaali" src="assets/images/pelaa_uudelleen.png" alt="Pelaa uudelleen">
+            <img class="joulukuva" src="assets/images/pelaa_uudelleen_joulu.png" alt="Pelaa uudelleen">
         </button>
         <button id="pauseMenuBtn" class="menu-btn" type="button">
-            <img src="assets/images/takaisin_valikkoon.png" alt="Takaisin valikkoon">
+            <img class="normaali" src="assets/images/takaisin_valikkoon.png" alt="Takaisin valikkoon">
+            <img class="joulukuva" src="assets/images/takaisin_valikkoon_joulu.png" alt="Takaisin valikkoon">
         </button>
     </div>
 
     <div id="gameOver" hidden> <!-- PELI PÄÄTTYI -->
         <button id="restartBtn" class="menu-btn" type="button">
-            <img src="assets/images/pelaa_uudelleen.png" alt="Pelaa uudelleen">
+            <img class="normaali" src="assets/images/pelaa_uudelleen.png" alt="Pelaa uudelleen">
+            <img class="joulukuva" src="assets/images/pelaa_uudelleen_joulu.png" alt="Pelaa uudelleen">
         </button>
         <button id="menuBtn" class="menu-btn" type="button">
-            <img src="assets/images/takaisin_valikkoon.png" alt="Takaisin valikkoon">
+            <img class="normaali" src="assets/images/takaisin_valikkoon.png" alt="Takaisin valikkoon">
+            <img class="joulukuva" src="assets/images/takaisin_valikkoon_joulu.png" alt="Takaisin valikkoon">
         </button>
 
         <div id="nimiLaatikko">
-           <input id="nimiInput" placeholder="Nimesi" maxlength="12">
+           <input id="nimiInput" placeholder="NIMESI" maxlength="12">
                     <button id="tallennaBtn">Tallenna</button>
                     <ol id="tulosLista"></ol>
                 </div>
 
-                <h3>Parhaat tulokset</h3>
+                <h3>HIGH SCORE:</h3>
                 <ol id="tulosLista"></ol>
 
            <!-- <button id="lataaBtn">Lataa JSON</button> -->
         </div>
 
+    <button id="avaruusalus" type="button" aria-label="Avaruusalus"> <!-----AVARUUSALUS, JOTA KLIKKAAMALLA KUUTILA AKTIVOITUU-->
+    <img src="assets/images/avaruusalus.png" alt="">
+    </button>
+
+    <div id="lumisade"></div> <!-- LUMISADE -->
     <div id="playfield"></div> <!-- PELIKENTTÄ-->
-    <div id="taivas"></div>   <!-- pilvet -->
+    <div id="taivas"></div>   <!-- PILVET -->
 
-    <script src="game.js"></script> <!-- script viimeiseksi, jotta playfield on jo olemassa -->
+    <script src="game.js"></script> <!-- PELIN ALOTTAVA JS SCRIPTI VIIMESENÄ -->
 </body>
-
 </html>
