@@ -43,7 +43,7 @@ let lives = 3;             // ElÄMÄT
 const keys = { left: false, right: false, down: false }; // NÄPPÄIMET VASEN JA OIKEE
 
 // SANKARI LIIKKUMIS JUTTUI
-const sankariPaalla = false; // JOS TÄÄ TRUE NIIN SANKARI MODE PÄÄLLÄ
+const sankariPaalla = true; // JOS TÄÄ TRUE NIIN SANKARI MODE PÄÄLLÄ
 const sankari = { el: null, x: 0, y: 0, w: 64, h: 80, vx: 0, vy: 0, onGround: false };
 const keysMove = { left: false, right: false, jump: false };
 
@@ -600,9 +600,9 @@ function PaivitaSankari(time)
     const lattia = field.clientHeight - 20;   // 20 = maan paksuus px, säädä taustakuvan mukaan
 
     const dir = (keysMove.right ? 1 : 0) - (keysMove.left ? 1 : 0);
-    sankari.vx = dir * 320;
+    sankari.vx = dir * 380;
 
-    if (keysMove.jump && sankari.onGround) sankari.vy = -800;
+    if (keysMove.jump && sankari.onGround) sankari.vy = -900;
 
     sankari.vy += 2200 * time;                 // painovoima
     sankari.x += sankari.vx * time;
@@ -670,7 +670,7 @@ function PaivitaSankariItemit(time)
         spawnAjastin = Math.max(0.6, 1.5 - score * 0.02);
     }
 
-    const nopeus = 150 + score * 5;
+    const nopeus = 130 + score * 5;
 
     for (let i = sankariItems.length - 1; i >= 0; i--)
     {
