@@ -123,6 +123,8 @@ function OikeaVastaus()
 {
     oikeinPutki++;
 
+    PlaySound(aaniScore); // SCORE ÄÄNI
+
     if (ensimmainenOikein) {
         ensimmainenOikein = false;
         NaytaPopup("ensimmainen_oikein.png");
