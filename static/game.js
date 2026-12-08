@@ -512,17 +512,21 @@ async function TallennaTulos()
 
     try
     {
+        // ----LÄHETETÄÄN TULOS FLASKILLE-----    
         const vastaus = await fetch("/api/tallenna", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
             },
+            
+            //----MUUTETAAN NIMI JA PISTEET JSON MUOTOON-----
             body: JSON.stringify({
                 nimi: nimi,
                 pisteet: score
             })
         });
 
+        //----TARKISTETAAN ONNISTUIKO-------
         if (!vastaus.ok)
             throw new Error("Tuloksen tallennus epäonnistui");
 
