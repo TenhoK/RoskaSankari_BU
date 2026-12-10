@@ -331,17 +331,32 @@ document.getElementById("pauseMenuBtn").addEventListener("click", ToMenu); // UU
 document.getElementById("sankariMenuBtn").addEventListener("click", SankriPaalle); // UUS
 
 // ========== MOBIILI NAPIT ============
+// ========== MOBIILI NAPIT (TOIMII MOLEMMISSA MODEISSA) ============
 function KytkeNappi(id, suunta)
 {
     const nappi = document.getElementById(id);
-    nappi.addEventListener("pointerdown", () => keys[suunta] = true);
-    nappi.addEventListener("pointerup", () => keys[suunta] = false);
-    nappi.addEventListener("pointercancel", () => keys[suunta] = false);
-    nappi.addEventListener("pointerleave", () => keys[suunta] = false);
+
+    const paina = (e) => {
+        e.preventDefault();
+        if (sankariPaalla) keysMove[suunta] = true;
+        else keys[suunta] = true;
+    };
+    const vapauta = () => {
+        // NOLLATAAN MOLEMMAT, ETTEI MIKÄÄN JÄÄ JUMIIN JOS MODE VAIHTUU KESKEN PAINALLUKSEN
+        if (suunta in keys) keys[suunta] = false;
+        keysMove[suunta] = false;
+    };
+
+    nappi.addEventListener("pointerdown", paina);
+    nappi.addEventListener("pointerup", vapauta);
+    nappi.addEventListener("pointercancel", vapauta);
+    nappi.addEventListener("pointerleave", vapauta);
+    nappi.addEventListener("contextmenu", (e) => e.preventDefault());
 }
 
 KytkeNappi("vasenBtn", "left");
 KytkeNappi("oikeaBtn", "right");
+//KytkeNappi("hyppyBtn", "jump");   // VAIN SANKARI-MODESSA
 
 function UpdateHud()
 {
@@ -418,6 +433,14 @@ function EndGame()
 function ToMenu()
 {
     tila = "menu";
+
+    if (sankariPaalla)
+    {
+        if (sankari !== null) sankari.el.hidden = true;
+        if (sankari !== null) TyhjennaSankariItemit();
+        sankariPaalla = false; // TÄÄ LAITTAA NORMAALIKS PELIN
+    }
+
     document.getElementById("hud").hidden = true; // HUD PÄÄLLE
     document.getElementById("logo").hidden = false; // LOGO PIILOO
     document.getElementById("bins").hidden = true; // RODET PIILOO
@@ -598,7 +621,7 @@ function AlustaSankari()
     if (!sankari.el)
     {
         sankari.el = document.createElement("img");
-        sankari.el.src = "assets/images/roskasankari_logo.png";   // <-- tarkista tiedostonimi!
+        sankari.el.src = "assets/images/roskasankari_logo.png";   // LUODAAN SANKARI HAHMO
         sankari.el.style.cssText = "position:absolute;z-index:50;pointer-events:none;";
         sankari.el.style.width = sankari.w + "px";
         sankari.el.style.height = sankari.h + "px";
@@ -679,6 +702,7 @@ function TyhjennaSankariItemit()
 function SankriPaalle()
 {
     sankariPaalla = true;
+    document.body.classList.add("sankari");   // MOBIILINAPIT SANKARI-MODEEN
     StartGame();
     document.getElementById("bins").hidden = true; // RODET NÄKYVII
     document.getElementById("sankariMenuBtn").hidden = true; // RODET NÄKYVII

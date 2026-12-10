@@ -381,7 +381,7 @@ body {
 }
 
 /* ========== LIIKUTUSNUOLET NÄKYY VAAN PELIN AIKANA, JOS PELATAAN PUHELIMELLA ========== */
-body:has(#bins[hidden]) .mobiili-btn {
+body:not(.sankari):has(#bins[hidden]) .mobiili-btn {
     display: none;
 }
 
@@ -399,7 +399,6 @@ body .mobiili-btn {
 .mobiili-btn {
     display: block;
     position: fixed;
-    bottom: 30vh;
     z-index: 15;
     width: 72px;
     height: 72px;
@@ -413,6 +412,7 @@ body .mobiili-btn {
     user-select: none;
     -webkit-user-select: none;
     -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
     bottom: calc(env(safe-area-inset-bottom, 0px) + 12dvh);
 }
 
@@ -426,19 +426,40 @@ body .mobiili-btn {
     background-image: url('assets/images/nuoli_oikea.png');
 }
 
+/* ========== HYPPYNAPPI VAIN SANKARI-MODESSA ========== */
+#hyppyBtn {
+    display: none;
+    right: 16px;
+    background-image: url('assets/images/nuoli_ylos.png');
+}
+
+body.sankari #hyppyBtn {
+    display: block;
+}
+
+/* ========== SANKARI-MODESSA VASEN JA OIKEA VASEMMALLE, HYPPY OIKEALLE ========== */
+body.sankari #oikeaBtn {
+    right: auto;
+    left: 96px;
+}
+
+/* ========== PIILOON HIIRTÄ KÄYTTÄVILLÄ ========== */
 @media (pointer: fine) {
-    .mobiili-btn {
-        display: none;      /* ========== PIILOON HIIRTÄ KÄYTTÄVILLÄ ========== */
+
+    .mobiili-btn,
+    body.sankari #hyppyBtn {
+        display: none;
     }
 }
 
-@media (max-width: 300px) {  /* ========== JOTTA NAPIT EIVÄT OLE LIIAN ISOT PUHELIMELLA PELATESSA ========== */
+@media (max-width: 300px) {
+
+    /* ========== JOTTA NAPIT EIVÄT OLE LIIAN ISOT PUHELIMELLA PELATESSA ========== */
     #pauseMenu .menu-btn img,
     #gameOver .menu-btn img {
         height: 40px;
     }
 }
-
 
 /* ---------- JÄTEJAHTI-NAPPI ---------- */
 #sankariMenuBtn {
