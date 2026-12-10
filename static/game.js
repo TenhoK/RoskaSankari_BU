@@ -741,7 +741,7 @@ function PaivitaSankariItemit(time)
         spawnAjastin = Math.max(0.6, 1.5 - score * 0.02); // SPAWN VÄLIAIKA LYHENEE PISTEIDEN MUKAA
     }
 
-    const nopeus = 130 + score * 5;
+    const nopeus = 130 + score * 5; // NOPEUS SCOREN MUKAAN
 
     for (let i = sankariItems.length - 1; i >= 0; i--)
     {
