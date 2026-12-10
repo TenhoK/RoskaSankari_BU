@@ -88,17 +88,14 @@
             <img class="joulukuva" src="assets/images/takaisin_valikkoon_joulu.png" alt="Takaisin valikkoon">
         </button>
 
-        <div id="nimiLaatikko">
-           <input id="nimiInput" placeholder="NIMESI" maxlength="12">
-                    <button id="tallennaBtn">Tallenna</button>
-                    <ol id="tulosLista"></ol>
-                </div>
-
-                <h3>HIGH SCORE:</h3>
-                <ol id="tulosLista"></ol>
-
-           <!-- <button id="lataaBtn">Lataa JSON</button> -->
-        </div>
+    <div id="nimiLaatikko">
+    <div class="nimi-rivi">
+        <input id="nimiInput" placeholder="NIMESI" maxlength="12" autocomplete="off">
+        <button id="tallennaBtn" type="button">TALLENNA</button>
+    </div>
+    <h3 class="tulos-otsikko">HIGH SCORE</h3>
+    <ol id="tulosLista"></ol>
+    </div>
 
     <button id="avaruusalus" type="button" aria-label="Avaruusalus"> <!-----AVARUUSALUS, JOTA KLIKKAAMALLA KUUTILA AKTIVOITUU-->
     <img src="assets/images/avaruusalus.png" alt="">
