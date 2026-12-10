@@ -51,6 +51,7 @@ function StartGame()
 {
     if (currentItem !== null) currentItem.objekti.remove(); // POSIT VANHA ESINE JOS SE ON OLEMASSA 
 
+    document.getElementById("sankariMenuBtn").hidden = true; // JÄTEJAHTI BUTTONI PÄÄLLE KUN MENEE MENUU
     document.getElementById("restartBtn").hidden = true; // RESTART PIILOO
     document.getElementById("resumeBtn").hidden = true; // RESUME PIILOO
     document.getElementById("startBtn").hidden = true; // ALOTUSNAPPI PIILOO
@@ -392,6 +393,11 @@ function EndGame()
     tila = "over";
     StopMusic();
     PlaySound(aaniEnd);
+
+    sankari.el.hidden = true;
+    sankariPaalla = false; // TÄÄ LAITTAA NORMAALIKS PELIN
+    TyhjennaSankariItemit();
+
     //if (currentItem !== null) currentItem.objekti.remove(); // POSIT VANHA ESINE JOSE SE ON OLEMAASSA
    // document.getElementById("finalScore").textContent = score;
 
@@ -421,6 +427,8 @@ function ToMenu()
 
     document.getElementById("gameOver").hidden = true;  // GAME OVER PIILOO
     document.getElementById("pauseMenu").hidden = true; // LOGO PIILOO
+
+    document.getElementById("sankariMenuBtn").hidden = false; // JÄTEJAHTI BUTTONI PÄÄLLE KUN MENEE MENUU
 
     if (currentItem !== null) currentItem.objekti.remove(); // POSIT VANHA ESINE JOSE SE ON OLEMAASSA
 
@@ -569,6 +577,11 @@ document.getElementById("tallennaBtn")
 
 NaytaTulokset();
 
+// ========== SANKARI-MODE: PUTOAVAT ITEMIT ==========
+let sankariItems = [];
+let spawnAjastin = 0;
+const ITEM_KOKO = 48;
+
 // ========== SANKARI-MODE ===========
 function AlustaSankari()
 {
@@ -633,11 +646,6 @@ function PaivitaSankari(time)
     if (dir !== 0) sankari.el.style.transform = "scaleX(" + dir + ")";
 }
 
-// ========== SANKARI-MODE: PUTOAVAT ITEMIT ==========
-let sankariItems = [];
-let spawnAjastin = 0;
-const ITEM_KOKO = 48;
-
 function SpawnSankariItem()
 {
     if (!sankariPaalla) return;
@@ -667,17 +675,12 @@ function TyhjennaSankariItemit()
 
 function SankriPaalle()
 {
-    if (sankariPaalla)
-    {
-        sankariPaalla = false;
-        return;
-    }
-
-    if (!sankariPaalla)
-    {
-        sankariPaalla = true;
-    }
+    sankariPaalla = true;
+    StartGame();
+    document.getElementById("bins").hidden = true; // RODET NÄKYVII
+    document.getElementById("sankariMenuBtn").hidden = true; // RODET NÄKYVII
 }
+
 function PaivitaSankariItemit(time)
 {
     if (!sankariPaalla) return;
