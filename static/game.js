@@ -241,28 +241,29 @@ function GameLoop(aika) // PELI LOOPPI
 
 function TarkistaLajittelu()
 {
-    // ESINEEN SIJAINTI
     const itemRect = currentItem.objekti.getBoundingClientRect();
-    // LASKETAAN KESKIKOHTA
     const keski = itemRect.left + itemRect.width / 2;
-    let oikein = false; // OLIKO OIKEIN
+    let oikein = false;
+    let osumaBin = null;                      // MIHIN ROSKIKSEEN ESINE OSUI
 
-    // KÄYDÄÄN LÄPI ROSKIKSET
     for (const bin of document.querySelectorAll(".bin"))
     {
         const roskis = bin.getBoundingClientRect();
         const osuuAstiaan = keski >= roskis.left && keski <= roskis.right;
 
-        if (osuuAstiaan && bin.dataset.tyyppi === currentItem.tyyppi)
+        if (osuuAstiaan)
         {
-            oikein = true;
+            osumaBin = bin;
+            if (bin.dataset.tyyppi === currentItem.tyyppi) oikein = true;
         }
     }
+
+    if (osumaBin) NaytaPalaute(osumaBin, oikein);   // POMPPU TAI TÄRINÄ
 
     if (oikein) AddScore();
     else ReduceLives();
 
-    currentItem.objekti.remove(); // POISTETAAN VANHA ESINE
+    currentItem.objekti.remove();
     currentItem = null;
 
     if (lives <= 0)
@@ -271,7 +272,16 @@ function TarkistaLajittelu()
         return;
     }
 
-    SpawnItem(); // LUODAAN UUS
+    SpawnItem();
+}
+
+function NaytaPalaute(bin, oikein)
+{
+    const luokka = oikein ? "oikein" : "vaarin";
+    bin.classList.remove("oikein", "vaarin");
+    void bin.offsetWidth;                          // käynnistää animaation uudelleen
+    bin.classList.add(luokka);
+    bin.addEventListener("animationend", () => bin.classList.remove(luokka), { once: true });
 }
 
 // ========== NÄPPÄIN TOIMINNOT ============
@@ -356,7 +366,7 @@ function KytkeNappi(id, suunta)
 
 KytkeNappi("vasenBtn", "left");
 KytkeNappi("oikeaBtn", "right");
-//KytkeNappi("hyppyBtn", "jump");   // VAIN SANKARI-MODESSA
+KytkeNappi("hyppyBtn", "jump");   // VAIN SANKARI-MODESSA
 
 function UpdateHud()
 {
