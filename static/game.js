@@ -494,7 +494,6 @@ function LuoLumisade(maara = 60)
 LuoLumisade();
 
 // ========== AVARUUSMODE ===========
-
 const ufo = document.getElementById("avaruusalus");
 if (ufo) {
     ufo.addEventListener("click", () => {
@@ -505,7 +504,6 @@ if (ufo) {
 
 
 // ========== TULOKSET ============
-
 async function TallennaTulos()
 {
     const nimi = document.getElementById("nimiInput").value || "Nimetön";
