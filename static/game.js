@@ -552,7 +552,7 @@ async function TallennaTulos()
 
     try
     {
-        // ----LÄHETETÄÄN TULOS FLASKILLE-----    
+        // ----LÄHETETÄÄN NIMI JA PISTEET FLASKILLE-----    
         const vastaus = await fetch("/api/tallenna", {
             method: "POST",
             headers: {
@@ -579,26 +579,33 @@ async function TallennaTulos()
     }
 }
 
-
+// TULOSTEN NÄYTTÄMINEN
 async function NaytaTulokset()
 {
+    
+    // HAETAAN LISTAA HTML SIUVLTA JA TYHJENNETÄÄN VANHA LISTA ENNEN UUSIEN TULOSTEN LISÄÄMISTÄ
     const lista = document.getElementById("tulosLista");
     lista.innerHTML = "";
 
     try
     {
+        // HAETAAN TALLENNETUT TULOKSET FLASKISTA
         const vastaus = await fetch("/api/tulokset");
 
+       // TARKISTETAAN ONNISTUIKO
         if (!vastaus.ok)
             throw new Error("Tulosten haku epäonnistui");
 
-        const tulokset = await vastaus.json();
+    
+        const tulokset = await vastaus.json(); // MUUTETAAN JSON JAVASCRIPTIKSI
 
-        for (const t of tulokset)
+        for (const t of tulokset)   //KÄYDÄÄN TULOKSET LÄPI YKSITELLEN
         {
-            const rivi = document.createElement("li");
-            rivi.textContent = t.nimi + " - " + t.pisteet;
-            lista.appendChild(rivi);
+            const rivi = document.createElement("li");  // LUODAAN LISTAELEMENTTI YKSITTÄISTÄ TULOSTA VARTEN
+        
+            rivi.textContent = t.nimi + " - " + t.pisteet; // LISÄTÄÄN LISTAAN NIMI JA PISTEET
+
+            lista.appendChild(rivi); // LISÄTÄÄN LISTA HTML SIVUN TULOSLISTAAN
         }
     }
     catch (virhe)
@@ -608,7 +615,7 @@ async function NaytaTulokset()
     }
 }
 
-// TALLENNA BUTTON
+// -----TALLENNA BUTTON--------
 document.getElementById("tallennaBtn")
     .addEventListener("click", TallennaTulos);
 
