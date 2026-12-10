@@ -31,9 +31,12 @@ HTML, CSS, JavaScript, Python (Flask) ja Git.
 ## Käynnistys
  
 1. Kloonaa repositorio: `git clone [repositorion URL]`
-2. Asenna Flask: `pip install flask`
-3. Käynnistä palvelin: `python app.py`
-4. Avaa selaimessa http://127.0.0.1:5000
+2. Siirry projektin kansioon: `cd [kansion nimi]`
+3. Asenna Flask: `pip install flask`
+4. Käynnistä palvelin: `python app.py`
+5. Avaa selaimessa http://127.0.0.1:3000
+ 
+Pelin tiedostot ovat `static`-kansiossa. High score -tulokset tallentuvat tiedostoon `tulokset.json`.
  
 ## Työnjako
  
