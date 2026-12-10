@@ -327,6 +327,7 @@ document.getElementById("christmasBtn").addEventListener("click", Joulu);
 
 document.getElementById("pauseRestartBtn").addEventListener("click", StartGame); // UUS
 document.getElementById("pauseMenuBtn").addEventListener("click", ToMenu); // UUS
+document.getElementById("sankariMenuBtn").addEventListener("click", SankriPaalle); // UUS
 
 // ========== MOBIILI NAPIT ============
 function KytkeNappi(id, suunta)
@@ -418,7 +419,6 @@ function ToMenu()
     document.getElementById("tekstilogo").hidden = false; // LOGO PIILOO
     document.getElementById("christmasBtn").hidden = false;
 
-
     document.getElementById("gameOver").hidden = true;  // GAME OVER PIILOO
     document.getElementById("pauseMenu").hidden = true; // LOGO PIILOO
 
@@ -426,7 +426,6 @@ function ToMenu()
 
     PlaySound(aaniClick); // CLICK ÄÄNI
 }
-
 
 const ROSKIS_KUVAT = {
     Bio:      "bio_bin",
@@ -454,7 +453,6 @@ function Joulu()
 
 
 // ========== LUMISADE ============
-
 const LUMIHIUTALEET = [
     "lumihiutale.png",
     "lumihiutale2.png",
@@ -494,7 +492,6 @@ function LuoLumisade(maara = 60)
 LuoLumisade();
 
 // ========== AVARUUSMODE ===========
-
 const ufo = document.getElementById("avaruusalus");
 if (ufo) {
     ufo.addEventListener("click", () => {
@@ -503,63 +500,76 @@ if (ufo) {
     });
 }
 
-// ========== TULOKSET (JSON) ============
-function HaeTulokset()
-{
-    return JSON.parse(localStorage.getItem("tulokset")) || [];
-}
-
 // ========== TULOKSET ============
-let tulokset = JSON.parse(localStorage.getItem("tulokset")) || [];
-
-function TallennaTulos()
+async function TallennaTulos()
 {
     const nimi = document.getElementById("nimiInput").value || "Nimetön";
 
-    tulokset.push({ nimi: nimi, pisteet: score });
-    tulokset.sort((a, b) => b.pisteet - a.pisteet);   // SUURIN YLIN
-    tulokset = tulokset.slice(0, 5);                  // VAIN 5 PARASTA
+    try
+    {
+        // ----LÄHETETÄÄN TULOS FLASKILLE-----    
+        const vastaus = await fetch("/api/tallenna", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            
+            //----MUUTETAAN NIMI JA PISTEET JSON MUOTOON-----
+            body: JSON.stringify({
+                nimi: nimi,
+                pisteet: score
+            })
+        });
 
-    localStorage.setItem("tulokset", JSON.stringify(tulokset));
-    NaytaTulokset();
+        //----TARKISTETAAN ONNISTUIKO-------
+        if (!vastaus.ok)
+            throw new Error("Tuloksen tallennus epäonnistui");
+
+        await NaytaTulokset();
+    }
+    catch (virhe)
+    {
+        console.error(virhe);
+        alert("Tuloksen tallennus epäonnistui.");
+    }
 }
 
-function NaytaTulokset()
+
+async function NaytaTulokset()
 {
     const lista = document.getElementById("tulosLista");
     lista.innerHTML = "";
 
-    for (const t of tulokset)
+    try
     {
-        const rivi = document.createElement("li");
-        rivi.textContent = t.nimi + " - " + t.pisteet;
-        lista.appendChild(rivi);
+        const vastaus = await fetch("/api/tulokset");
+
+        if (!vastaus.ok)
+            throw new Error("Tulosten haku epäonnistui");
+
+        const tulokset = await vastaus.json();
+
+        for (const t of tulokset)
+        {
+            const rivi = document.createElement("li");
+            rivi.textContent = t.nimi + " - " + t.pisteet;
+            lista.appendChild(rivi);
+        }
+    }
+    catch (virhe)
+    {
+        console.error(virhe);
+        lista.textContent = "Tuloksia ei voitu ladata.";
     }
 }
 
-document.getElementById("tallennaBtn").addEventListener("click", TallennaTulos);
+
+document.getElementById("tallennaBtn")
+    .addEventListener("click", TallennaTulos);
+
 NaytaTulokset();
 
-function LataaJson()
-{
-    const data = JSON.stringify(HaeTulokset(), null, 2);
-    const linkki = document.createElement("a");
-    linkki.href = URL.createObjectURL(new Blob([data], { type: "application/json" }));
-    linkki.download = "tulokset.json";
-    linkki.click();
-}
-
-document.getElementById("tallennaBtn").addEventListener("click", TallennaTulos);
-//document.getElementById("lataaBtn").addEventListener("click", LataaJson);
-
-
-
-// ========== SANKARI-MODE (omat näppäimet, ei sekoitu vanhoihin) ==========
-//const keysMove = { left: false, right: false, jump: false };
-//let sankariPaalla = true;   // vaihda true/false testataksesi
-//const sankariPaalla = true;
-//const sankari = { el: null, x: 0, y: 0, w: 64, h: 80, vx: 0, vy: 0, onGround: false };
-
+// ========== SANKARI-MODE ===========
 function AlustaSankari()
 {
     const field = document.getElementById("playfield");
@@ -655,14 +665,27 @@ function TyhjennaSankariItemit()
     spawnAjastin = 0;
 }
 
+function SankriPaalle()
+{
+    if (sankariPaalla)
+    {
+        sankariPaalla = false;
+        return;
+    }
+
+    if (!sankariPaalla)
+    {
+        sankariPaalla = true;
+    }
+}
 function PaivitaSankariItemit(time)
 {
     if (!sankariPaalla) return;
 
     const field = document.getElementById("playfield");
-    const lattia = field.clientHeight - 20;   // sama kuin PaivitaSankarissa
+    const lattia = field.clientHeight - 20;
 
-    // uusi item tasaisin väliajoin, tihenee pisteiden myötä
+    // UUS ITEM TASASIN VÄLIAJOIN
     spawnAjastin -= time;
     if (spawnAjastin <= 0)
     {
@@ -689,7 +712,7 @@ function PaivitaSankariItemit(time)
             continue;
         }
 
-        // ehti maahan
+        // EHTI MAAHAN
         if (it.y + ITEM_KOKO >= lattia)
         {
             ReduceLives();
@@ -705,7 +728,7 @@ function PaivitaSankariItemit(time)
     }
 }
 
-// Näppäimet (erillinen kuuntelija, ei koske vanhoihin)
+// NÄPPÄIMET SANKARI-MODEEN
 function SankariNappain(e, arvo)
 {
     if (!sankariPaalla) return;
@@ -721,7 +744,7 @@ function SankariNappain(e, arvo)
         case "KeyW":
         case "Space":
             keysMove.jump = arvo;
-            e.preventDefault();   // ettei välilyönti scrollaa sivua
+            e.preventDefault();   // ETTEI VÄLILYÖNTI SCORLLAA NETTISUVUU
             break;
     }
 }
