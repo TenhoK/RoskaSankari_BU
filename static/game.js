@@ -372,7 +372,8 @@ function PauseGame()
     //musiikki.pause();
     //document.getElementById("pauseScore").textContent = score;
     document.getElementById("pauseMenu").hidden = false; // LOGO PIILOO
-    document.getElementById("pauseRestartBtn").hidden = false; // RESTART PÄÄLLE
+    if (!sankariPaalla) document.getElementById("pauseRestartBtn").hidden = false; // RESTART PÄÄLLE
+    if (sankariPaalla) document.getElementById("pauseRestartBtn").hidden = true; // RESTART PÄÄLLE
     document.getElementById("resumeBtn").hidden = false; // RESUME PÄÄLLE
     document.getElementById("pauseBtn").hidden = true; // PAUSE PIILOO
     document.getElementById("pauseMenuBtn").hidden = false; // MENU PÄÄLLE
