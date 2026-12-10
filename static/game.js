@@ -43,7 +43,7 @@ let lives = 3;             // ElÄMÄT
 const keys = { left: false, right: false, down: false }; // NÄPPÄIMET VASEN JA OIKEE
 
 // SANKARI LIIKKUMIS JUTTUI
-const sankariPaalla = true; // JOS TÄÄ TRUE NIIN SANKARI MODE PÄÄLLÄ
+const sankariPaalla = false; // JOS TÄÄ TRUE NIIN SANKARI MODE PÄÄLLÄ
 const sankari = { el: null, x: 0, y: 0, w: 64, h: 80, vx: 0, vy: 0, onGround: false };
 const keysMove = { left: false, right: false, jump: false };
 
@@ -418,7 +418,6 @@ function ToMenu()
     document.getElementById("tekstilogo").hidden = false; // LOGO PIILOO
     document.getElementById("christmasBtn").hidden = false;
 
-
     document.getElementById("gameOver").hidden = true;  // GAME OVER PIILOO
     document.getElementById("pauseMenu").hidden = true; // LOGO PIILOO
 
@@ -426,7 +425,6 @@ function ToMenu()
 
     PlaySound(aaniClick); // CLICK ÄÄNI
 }
-
 
 const ROSKIS_KUVAT = {
     Bio:      "bio_bin",
@@ -454,7 +452,6 @@ function Joulu()
 
 
 // ========== LUMISADE ============
-
 const LUMIHIUTALEET = [
     "lumihiutale.png",
     "lumihiutale2.png",
@@ -501,7 +498,6 @@ if (ufo) {
         document.body.classList.add("avaruus");
     });
 }
-
 
 // ========== TULOKSET ============
 async function TallennaTulos()
@@ -572,12 +568,7 @@ document.getElementById("tallennaBtn")
 
 NaytaTulokset();
 
-// ========== SANKARI-MODE (omat näppäimet, ei sekoitu vanhoihin) ==========
-//const keysMove = { left: false, right: false, jump: false };
-//let sankariPaalla = true;   // vaihda true/false testataksesi
-//const sankariPaalla = true;
-//const sankari = { el: null, x: 0, y: 0, w: 64, h: 80, vx: 0, vy: 0, onGround: false };
-
+// ========== SANKARI-MODE ===========
 function AlustaSankari()
 {
     const field = document.getElementById("playfield");
@@ -678,9 +669,9 @@ function PaivitaSankariItemit(time)
     if (!sankariPaalla) return;
 
     const field = document.getElementById("playfield");
-    const lattia = field.clientHeight - 20;   // sama kuin PaivitaSankarissa
+    const lattia = field.clientHeight - 20;
 
-    // uusi item tasaisin väliajoin, tihenee pisteiden myötä
+    // UUS ITEM TASASIN VÄLIAJOIN
     spawnAjastin -= time;
     if (spawnAjastin <= 0)
     {
@@ -707,7 +698,7 @@ function PaivitaSankariItemit(time)
             continue;
         }
 
-        // ehti maahan
+        // EHTI MAAHAN
         if (it.y + ITEM_KOKO >= lattia)
         {
             ReduceLives();
@@ -723,7 +714,7 @@ function PaivitaSankariItemit(time)
     }
 }
 
-// Näppäimet (erillinen kuuntelija, ei koske vanhoihin)
+// NÄPPÄIMET SANKARI-MODEEN
 function SankariNappain(e, arvo)
 {
     if (!sankariPaalla) return;
@@ -739,7 +730,7 @@ function SankariNappain(e, arvo)
         case "KeyW":
         case "Space":
             keysMove.jump = arvo;
-            e.preventDefault();   // ettei välilyönti scrollaa sivua
+            e.preventDefault();   // ETTEI VÄLILYÖNTI SCORLLAA NETTISUVUU
             break;
     }
 }
