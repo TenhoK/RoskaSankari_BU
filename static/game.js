@@ -394,9 +394,12 @@ function EndGame()
     StopMusic();
     PlaySound(aaniEnd);
 
-    sankari.el.hidden = true;
-    sankariPaalla = false; // TÄÄ LAITTAA NORMAALIKS PELIN
-    TyhjennaSankariItemit();
+    if (sankariPaalla)
+    {
+        if (sankari !== null) sankari.el.hidden = true;
+        if (sankari !== null) TyhjennaSankariItemit();
+        sankariPaalla = false; // TÄÄ LAITTAA NORMAALIKS PELIN
+    }
 
     //if (currentItem !== null) currentItem.objekti.remove(); // POSIT VANHA ESINE JOSE SE ON OLEMAASSA
    // document.getElementById("finalScore").textContent = score;
