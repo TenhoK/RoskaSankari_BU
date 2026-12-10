@@ -439,6 +439,33 @@ body .mobiili-btn {
     }
 }
 
+
+/* ---------- SANKARIMODE-NAPPI ---------- */
+#sankariMenuBtn {
+    position: absolute;
+    left: 50%;
+    top: 72%;
+    transform: translateX(-50%);
+    z-index: 10;
+    padding: 10px 14px;
+    font-family: "Press Start 2P", monospace;
+    font-size: 10px;
+    color: #ffffff;
+    white-space: nowrap;
+    background: #2b2f6b;
+    border: 3px solid #14121c;
+    box-shadow: inset 3px 3px 0 #4a52b0, inset -3px -3px 0 #1a1c44;
+    cursor: pointer;
+}
+
+#sankariMenuBtn.paalla {
+    background: #3fb34f;
+    box-shadow: inset 3px 3px 0 #86e07a, inset -3px -3px 0 #23783a;
+}
+
+#sankariMenuBtn:active {
+    transform: translateX(-50%) translateY(2px);
+}
 /* ========== PILVET ========== */
 
 .pilvi {
