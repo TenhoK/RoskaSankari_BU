@@ -13,11 +13,13 @@ tulos_lukko = threading.Lock()
 def home():
     return send_from_directory('static', 'index.html')
 
+#SELAIN VOI HAKEA STATIC KANSION TIEDOSTOT
 
 @app.route('/<path:filename>')
 def serve_static(filename):
     return send_from_directory('static', filename)
 
+#HAKEE ENNÄTYKSET JA PALAUTTAA NE
 
 @app.route('/api/tulokset', methods=['GET'])
 def hae_tulokset():
@@ -33,6 +35,7 @@ def hae_tulokset():
 
     return jsonify(tulokset)
 
+#VASTAANOTTAA SELAIMELTA UUDEN TULOKSEN
 
 @app.route('/api/tallenna', methods=['POST'])
 def tallenna_tulos():
