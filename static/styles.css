@@ -61,8 +61,8 @@ body.joulu {
 
 .item {
     position: absolute;
-    width: 84px;
-    height: 84px;
+    width: 64px;
+    height: 64px;
     object-fit: contain;
     image-rendering: pixelated;
     /* PIKSELIT PYSYY TERÄVIN */
@@ -830,3 +830,43 @@ body.joulu #avaruusalus {
         color: #ffd23f;
         text-shadow: var(--pikseli-reuna);
     }
+    
+
+/* ---------- TALLENNUSLAATIKKO ---------- */
+
+#nimiLaatikko {
+    width: min(90vw, 220px);
+    box-sizing: border-box;
+    padding: 16px;
+    gap: 0px;
+    margin-top: 4px;
+    font-size: 10px;
+
+    box-shadow:
+        inset 0 0 0 2px #14121c,
+        inset 4px 4px 0 0 #2f3d52,
+        inset -4px -4px 0 0 #0a1020;
+}
+
+.nimi-rivi {
+    gap: 6px;
+}
+
+#nimiInput,
+#tallennaBtn {
+    box-sizing: border-box;
+    padding: 7px;
+    font-size: 10px;
+}
+
+.tulos-otsikko,
+#gameOver h3 {
+    font-size: 10px;
+    margin: 4px 0;
+}
+
+#tulosLista {
+    font-size: 9px;
+    padding-left: 18px;
+    line-height: 1.5;
+}

@@ -624,7 +624,7 @@ NaytaTulokset();
 // ========== PUTOAVAT ITEMIT ==========
 let sankariItems = [];
 let spawnAjastin = 0;
-const ITEM_KOKO = 48;
+const ITEM_KOKO = 64;
 
 // ========== ALUSTA JÄTEJAHTI CHARACTERI ===========
 function AlustaSankari()
