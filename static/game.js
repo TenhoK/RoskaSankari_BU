@@ -327,6 +327,7 @@ document.getElementById("christmasBtn").addEventListener("click", Joulu);
 
 document.getElementById("pauseRestartBtn").addEventListener("click", StartGame); // UUS
 document.getElementById("pauseMenuBtn").addEventListener("click", ToMenu); // UUS
+document.getElementById("sankariMenuBtn").addEventListener("click", SankriPaalle); // UUS
 
 // ========== MOBIILI NAPIT ============
 function KytkeNappi(id, suunta)
@@ -664,6 +665,19 @@ function TyhjennaSankariItemit()
     spawnAjastin = 0;
 }
 
+function SankriPaalle()
+{
+    if (sankariPaalla)
+    {
+        sankariPaalla = false;
+        return;
+    }
+
+    if (!sankariPaalla)
+    {
+        sankariPaalla = true;
+    }
+}
 function PaivitaSankariItemit(time)
 {
     if (!sankariPaalla) return;
