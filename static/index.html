@@ -1,20 +1,17 @@
 <!DOCTYPE html>
 <html lang="fi">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1" , viewport-fit=cover>
-    <!-- VÄLILEHTI TÄYTTÄÄ KOKO RUUDUN -->
+    <meta charset="UTF-8"> <!-- KÄYTETÄÄN UTF-8, JOTTA SUOMEN KIELI TOIMII OIKEIN, ÄÖ YMS -->
+    <meta name="viewport" content="width=device-width, initial-scale=1" , viewport-fit=cover>  <!-- VÄLILEHTI TÄYTTÄÄ KOKO RUUDUN -->
     <title>ROSKASANKARI</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="icon" type="image/x-icon" href="assets/images/roskasankari.ico?v=2">
-    <!-- VÄLILEHDESSÄ NÄKYY ROSKASANKARIN LOGO -->
+    <link rel="stylesheet" href="styles.css"> 
+    <link rel="icon" type="image/x-icon" href="assets/images/roskasankari.ico?v=2"> <!-- VÄLILEHDESSÄ NÄKYY ROSKASANKARIN LOGO -->
     <link rel="preconnect" href="https://fonts.googleapis.com"> <!-- PISTEILLE OMA PIXELART FONTTI -->
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 </head>
 
-<body>
+<body> <!----- TÄHÄN SISÄLTYY KÄYTÄNNÖSSÄ KOKO PELIN ULKOASU, KAIKKI NAPIT YMS YMS-->
     <img id="logo" src="assets/images/roskasankari_logo.png" alt="Roskasankari logo">
     <!-- ROSKASANKARI MASKOTTI LOGO -->
     <img id="tekstilogo" src="assets/images/roskasankari_teksti_logo.png" alt="Roskasankari tekstilogo">
@@ -95,25 +92,22 @@
             <img class="joulukuva" src="assets/images/takaisin_valikkoon_joulu.png" alt="Takaisin valikkoon">
         </button>
 
-        <div id="nimiLaatikko">
-            <input id="nimiInput" placeholder="NIMESI" maxlength="12">
-            <button id="tallennaBtn">Tallenna</button>
+    <div id="nimiLaatikko">
+            <div class="nimi-rivi">
+                <input id="nimiInput" placeholder="NIMESI" maxlength="12" autocomplete="off">
+                <button id="tallennaBtn" type="button">TALLENNA</button>
+            </div>
+            <h3 class="tulos-otsikko">HIGH SCORE</h3>
             <ol id="tulosLista"></ol>
         </div>
+    </div> <!-- GAMEOVER SULJETAAN -->
 
-        <h3>HIGH SCORE:</h3>
-        <ol id="tulosLista"></ol>
-
-        <!-- <button id="lataaBtn">Lataa JSON</button> -->
-    </div>
-
-    <button id="avaruusalus" type="button" aria-label="Avaruusalus">
-        <!-----AVARUUSALUS, JOTA KLIKKAAMALLA KUUTILA AKTIVOITUU-->
+    <button id="avaruusalus" type="button" aria-label="Avaruusalus"> <!-----AVARUUSALUS, JOTA KLIKKAAMALLA KUUTILA AKTIVOITUU-->
         <img src="assets/images/avaruusalus.png" alt="">
     </button>
 
     <div id="lumisade"></div> <!-- LUMISADE -->
-    <div id="playfield"></div> <!-- PELIKENTTÄ-->
+    <div id="playfield"></div> <!-- PELIKENTTÄ, RAJATTU ROSKISTEN YMPÄRILLE-->
     <div id="taivas"></div> <!-- PILVET -->
 
     <script src="game.js"></script> <!-- PELIN ALOTTAVA JS SCRIPTI VIIMESENÄ -->

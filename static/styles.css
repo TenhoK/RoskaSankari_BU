@@ -704,3 +704,129 @@ body.joulu #avaruusalus {
         transform: translateY(1.5vh);
     }
 }
+
+    /* ---------- TULOSLISTA JA NIMEN TALLENNUS (PIKSELITYYLINEN, NIIN KUIN "PISTEET") ---------- */
+
+    :root {
+        --pikseli-reuna:
+            2px 0 0 #1f2a2e, -2px 0 0 #1f2a2e,
+            0 2px 0 #1f2a2e, 0 -2px 0 #1f2a2e,
+            2px 2px 0 #1f2a2e, -2px -2px 0 #1f2a2e,
+            2px -2px 0 #1f2a2e, -2px 2px 0 #1f2a2e;
+        --pikselikulma: polygon(
+            0 4px, 4px 4px, 4px 0,
+            calc(100% - 4px) 0, calc(100% - 4px) 4px, 100% 4px,
+            100% calc(100% - 4px), calc(100% - 4px) calc(100% - 4px), calc(100% - 4px) 100%,
+            4px 100%, 4px calc(100% - 4px), 0 calc(100% - 4px));
+    }
+
+    #nimiLaatikko,
+    #nimiInput,
+    #tallennaBtn,
+    #tulosLista {
+        font-family: "Press Start 2P", monospace;
+        font-weight: normal;
+        color: #ffffff;
+        text-shadow: var(--pikseli-reuna);
+        text-rendering: optimizeSpeed;
+        -webkit-font-smoothing: none;
+    }
+
+    #nimiLaatikko {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        width: min(80vw, 256px);
+        margin-top: 0px;
+        padding: 16px;
+        font-size: 12px;
+        background: #0f1a2e;
+        box-shadow:
+            inset 0 0 0 4px #14121c,
+            inset 8px 8px 0 0 #2f3d52,
+            inset -8px -8px 0 0 #0a1020;
+        clip-path: var(--pikselikulma);
+    }
+
+    .nimi-rivi {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        width: 100%;
+    }
+
+    #nimiInput {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 10px;
+        font-size: 16px;
+        background: #0a1020;
+        border: none;
+        outline: none;
+        text-transform: uppercase;
+        box-shadow: inset 0 0 0 4px #14121c, inset 6px 6px 0 0 #17233a;
+        clip-path: var(--pikselikulma);
+    }
+
+    #nimiInput::placeholder {
+        color: #5d6f8a;
+        text-shadow: none;
+    }
+
+    #nimiInput:focus {
+        box-shadow: inset 0 0 0 4px #86e07a, inset 6px 6px 0 0 #17233a;
+    }
+
+    #tallennaBtn {
+        width: 100%;
+        padding: 10px;
+        font-size: 16px;
+        background: #3fb34f;
+        border: none;
+        box-shadow:
+            inset 0 0 0 4px #14121c,
+            inset 8px 8px 0 0 #86e07a,
+            inset -8px -8px 0 0 #23783a;
+        clip-path: var(--pikselikulma);
+        cursor: pointer;
+    }
+
+    #tallennaBtn:hover    { filter: brightness(1.15); }
+    #tallennaBtn:active   { transform: translateY(2px); }
+    #tallennaBtn:disabled { filter: grayscale(1) brightness(0.8); cursor: default; }
+
+    .tulos-otsikko {
+        margin: 4px 0 0;
+        font-family: "Press Start 2P", monospace;
+        font-size: 16px;
+        font-weight: normal;
+        color: #ffd23f;
+        text-shadow: var(--pikseli-reuna);
+    }
+
+    #tulosLista {
+        width: 100%;
+        margin: 0;
+        padding-left: 32px;
+        box-sizing: border-box;
+        font-size: 16px;
+        line-height: 2;
+        text-align: left;
+    }
+
+    #tulosLista li::marker       { color: #ffd23f; }
+    #tulosLista li:first-child   { color: #ffd23f; }   /* HUIPPUSCORE KULTAISENA */
+
+    @media (max-width: 600px) {
+        #nimiLaatikko, #nimiInput, #tallennaBtn,
+        .tulos-otsikko, #tulosLista { font-size: 12px; }
+    }
+
+    #gameOver h3 {
+        font-family: "Press Start 2P", monospace;
+        font-size: 16px;
+        font-weight: normal;
+        color: #ffd23f;
+        text-shadow: var(--pikseli-reuna);
+    }
