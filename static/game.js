@@ -52,6 +52,8 @@ function StartGame()
     if (currentItem !== null) currentItem.objekti.remove(); // POSIT VANHA ESINE JOS SE ON OLEMASSA 
 
     document.getElementById("sankariMenuBtn").hidden = true; // JÄTEJAHTI BUTTONI PÄÄLLE KUN MENEE MENUU
+    document.getElementById("christmasBtn").hidden = true;
+    document.getElementById("tekstilogo").hidden = true; // LOGO PIILOO
     document.getElementById("restartBtn").hidden = true; // RESTART PIILOO
     document.getElementById("resumeBtn").hidden = true; // RESUME PIILOO
     document.getElementById("startBtn").hidden = true; // ALOTUSNAPPI PIILOO
@@ -61,8 +63,7 @@ function StartGame()
     document.getElementById("score").hidden = false // LOGO PIILOO
     document.getElementById("bins").hidden = false; // RODET NÄKYVII
     document.getElementById("logo").hidden = true; // LOGO PIILOO
-    document.getElementById("tekstilogo").hidden = true; // LOGO PIILOO
-    document.getElementById("christmasBtn").hidden = true;
+    
 
     document.getElementById("hud").hidden = false; // HUD PÄÄLLE
     document.getElementById("gameOver").hidden = true;  // GAME OVER PIILOO
@@ -95,10 +96,10 @@ function SpawnPilvi()
     pilvi.src = "assets/images/pilvi.png";
     pilvi.className = "pilvi";
 
-    const koko = 0.8 + Math.random() * 0.7;
+    const koko = 0.8 + Math.random() * 0.7; // LAITETAA RANDOM KOKO PILVELLE
     pilvi.style.width = (120 * koko) + "px";
-    pilvi.style.top = Math.random() * (field.clientHeight * 0.4) + "px";
-    pilvi.style.animationDuration = (15 + Math.random() * 15) + "s";
+    pilvi.style.top = Math.random() * (field.clientHeight * 0.4) + "px"; // LAITETAN RANDOMILLA Y ARVO
+    pilvi.style.animationDuration = (15 + Math.random() * 15) + "s"; // LAITETAAN RANDOMI ANIMAATIO KESTO
     taivas.appendChild(pilvi); 
 
     pilvi.addEventListener("animationend", () => pilvi.remove());
@@ -152,6 +153,7 @@ function NollaaPutki()
     ensimmainenOikein = true;
 }
 
+// TÄÄ SPAWNAA ROSKII
 function SpawnItem()
 {
     const index = Math.floor(Math.random() * items.length);
@@ -176,6 +178,7 @@ function PiirräItem()
     currentItem.objekti.style.top = currentItem.y + "px";
 }
 
+// LISÄTÄÄ SCOREE
 function AddScore()
 {
     score++;
@@ -184,6 +187,7 @@ function AddScore()
     OikeaVastaus(); 
 }
 
+ // VÄHENNETÄÄ HELTTEI
 function ReduceLives()
 {
     lives--;
@@ -193,6 +197,7 @@ function ReduceLives()
     VaaraVastaus(); 
 }
 
+// UPDATETAA HELTTI UI
 function UpdateHealth()
 {
     document.getElementById("health1").hidden = lives < 1;
@@ -209,12 +214,12 @@ function GameLoop(aika) // PELI LOOPPI
 
     const field = document.getElementById("playfield");
 
-    if (sankariPaalla)
+    if (sankariPaalla) // JOS JÄTEJAHTI MODE NIIN PÄIVITETÄÄ SITÄ !!!
     {
         PaivitaSankari(Math.min(time, 0.033));
         PaivitaSankariItemit(Math.min(time, 0.033));
         requestAnimationFrame(GameLoop);
-        return;
+        return; // EI TÄSTÄ PIDEMMÄLLE LOOPPI PÄIVTTÄMISTÄ
     }
 
     const nopeus = 150 + score * 5;          // LASKEE PUTOAMISNOPEUDEN
@@ -233,7 +238,7 @@ function GameLoop(aika) // PELI LOOPPI
 
     if (currentItem.y + currentItem.objekti.offsetHeight >= lattia)
     {
-        TarkistaLajittelu();
+        TarkistaLajittelu(); // KATOTAAN OSUUKO
     }
 
     requestAnimationFrame(GameLoop); // ALOITTAA FUNKTION UUDELLEEN
@@ -260,26 +265,26 @@ function TarkistaLajittelu()
 
     if (osumaBin) NaytaPalaute(osumaBin, oikein);   // POMPPU TAI TÄRINÄ
 
-    if (oikein) AddScore();
-    else ReduceLives();
+    if (oikein) AddScore(); // LISÄTÄÄ SCOREE JOS OIKEIN
+    else ReduceLives(); // JOS EI OIKEIN NIIN
 
-    currentItem.objekti.remove();
+    currentItem.objekti.remove(); // POISTETA VANHA ITEM
     currentItem = null;
 
     if (lives <= 0)
     {
-        EndGame();
+        EndGame(); // LOPETETAAN PELI JOS EI OO ELÄMII JÄLEL
         return;
     }
 
-    SpawnItem();
+    SpawnItem(); // SPAWNATAA UUS ITEM
 }
 
-function NaytaPalaute(bin, oikein)
+function NaytaPalaute(bin, oikein) // KATSOTAAN MENEEKÖ OIKEIN VAI VÄÄRI
 {
     const luokka = oikein ? "oikein" : "vaarin";
     bin.classList.remove("oikein", "vaarin");
-    void bin.offsetWidth;                          // käynnistää animaation uudelleen
+    void bin.offsetWidth;
     bin.classList.add(luokka);
     bin.addEventListener("animationend", () => bin.classList.remove(luokka), { once: true });
 }
@@ -307,20 +312,18 @@ const aaniWrong = new Audio("assets/sounds/osuma.wav");
 // MUSA
 const musiikki = new Audio("assets/sounds/peli_musa.wav");
 
-function PlaySound(aani) 
+function PlaySound(aani) // SOITA ÄÄNI
 {
   aani.currentTime = 0;
   aani.play();
 }
-
-function PlayMusic()
+function PlayMusic() // MUSA PÄÄLLE 
 {
     musiikki.loop = true;
     musiikki.volume = 0.3;
     musiikki.play();
 }
-
-function StopMusic()
+function StopMusic() // MUSA POPIS
 {
     musiikki.loop = false;
     musiikki.volume = 0.3;
@@ -341,7 +344,6 @@ document.getElementById("pauseMenuBtn").addEventListener("click", ToMenu); // UU
 document.getElementById("sankariMenuBtn").addEventListener("click", SankriPaalle); // UUS
 
 // ========== MOBIILI NAPIT ============
-// ========== MOBIILI NAPIT (TOIMII MOLEMMISSA MODEISSA) ============
 function KytkeNappi(id, suunta)
 {
     const nappi = document.getElementById(id);
@@ -352,7 +354,7 @@ function KytkeNappi(id, suunta)
         else keys[suunta] = true;
     };
     const vapauta = () => {
-        // NOLLATAAN MOLEMMAT, ETTEI MIKÄÄN JÄÄ JUMIIN JOS MODE VAIHTUU KESKEN PAINALLUKSEN
+        // NOLLATAAN MOLEMMAT ETTEI MIKÄÄN JÄÄ JUMIIN JOS MODE VAIHTUU KESKEN PAINALLUKSEN
         if (suunta in keys) keys[suunta] = false;
         keysMove[suunta] = false;
     };
@@ -366,15 +368,15 @@ function KytkeNappi(id, suunta)
 
 KytkeNappi("vasenBtn", "left");
 KytkeNappi("oikeaBtn", "right");
-KytkeNappi("hyppyBtn", "jump");   // VAIN SANKARI-MODESSA
+KytkeNappi("hyppyBtn", "jump");   // VAIN JÄTEJAHTI MODES !!!
 
-function UpdateHud()
+function UpdateHud() // UPDATETAA SCOREE
 {
     document.getElementById("score").textContent = score;
     //document.getElementById("lives").textContent = lives; // EI OO VIEL ELÄMII 
 }
 
-function PauseGame()
+function PauseGame() // PELI PAUSELLE
 {
     if (tila !== "playing") return; // JOS TILA EI OO "PLAYING" NIIN RETURN
 
@@ -391,7 +393,7 @@ function PauseGame()
     PlaySound(aaniClick); // CLICK ÄÄNI
 }
 
-function ResumeGame()
+function ResumeGame() // PELI JATKUU
 {
     tila = "playing";
     lastTime = performance.now();
@@ -401,20 +403,19 @@ function ResumeGame()
     document.getElementById("resumeBtn").hidden = true; // RESUME PIILOO
     document.getElementById("pauseBtn").hidden = false; // PAUSE PÄÄLLE
     document.getElementById("menuBtn").hidden = true; // MENU PIILOO
-
-    document.getElementById("pauseMenu").hidden = true; // LOGO PIILOO
-    document.getElementById("gameOver").hidden = true;  // GAME OVER PIILOO
+    document.getElementById("pauseMenu").hidden = true;
+    document.getElementById("gameOver").hidden = true;
 
     PlaySound(aaniClick); // CLICK ÄÄNI
 }
 
-function QuitGame()
+function QuitGame() // LOPETA PELI
 {
     tila = "over";
     EndGame();
 }
 
-function EndGame()
+function EndGame() // LOPETA PELI OIKEASTI
 {
     tila = "over";
     StopMusic();
@@ -426,18 +427,17 @@ function EndGame()
     document.getElementById("bins").hidden = true; // RODET NÄKYVII
     document.getElementById("pauseBtn").hidden = true;
     document.getElementById("menuBtn").hidden = false;
+    document.getElementById("pauseMenu").hidden = true;
+    document.getElementById("gameOver").hidden = false;
     document.getElementById("restartBtn").hidden = false;
     document.getElementById("pauseMenuBtn").hidden = true; // MENU PÄÄLLE
     document.getElementById("pauseRestartBtn").hidden = true; // RESTART PÄÄLLE
 
-    document.getElementById("pauseMenu").hidden = true; // LOGO PIILOO
-    document.getElementById("gameOver").hidden = false;  // GAME OVER PIILOO
-
     if (sankariPaalla)
     {
         document.getElementById("restartBtn").hidden = true;
-        if (sankari !== null) sankari.el.hidden = true;
-        if (sankari !== null) TyhjennaSankariItemit();
+        if (sankari !== null) sankari.el.hidden = true; // POISTETAAN CHARACTERI NÄKYVISTÄ
+        if (sankari !== null) TyhjennaSankariItemit(); // POISTETAAN ESINEET
         sankariPaalla = false; // TÄÄ LAITTAA NORMAALIKS PELIN
     }
 }
@@ -449,23 +449,21 @@ function ToMenu()
     if (sankariPaalla)
     {
         if (sankari !== null) sankari.el.hidden = true;
-        if (sankari !== null) TyhjennaSankariItemit();
+        if (sankari !== null) TyhjennaSankariItemit(); // POISTETAAN CHARACTERI NÄKYVISTÄ
         sankariPaalla = false; // TÄÄ LAITTAA NORMAALIKS PELIN
     }
 
     document.getElementById("hud").hidden = true; // HUD PÄÄLLE
-    document.getElementById("logo").hidden = false; // LOGO PIILOO
+    document.getElementById("logo").hidden = false; // LOGO PÄÄLL
     document.getElementById("bins").hidden = true; // RODET PIILOO
     document.getElementById("menuBtn").hidden = true; // MENU PIILOO
     document.getElementById("resumeBtn").hidden = true; // RESUME PIILOO
-    document.getElementById("startBtn").hidden = false; // STARTTI PIILOO
+    document.getElementById("startBtn").hidden = false; // STARTTI PÄÄLLE
+    document.getElementById("gameOver").hidden = true;
+    document.getElementById("pauseMenu").hidden = true;
     document.getElementById("restartBtn").hidden = true; // RESTART PIILOO
-    document.getElementById("tekstilogo").hidden = false; // LOGO PIILOO
+    document.getElementById("tekstilogo").hidden = false; // LOGO PÄÄLLE
     document.getElementById("christmasBtn").hidden = false;
-
-    document.getElementById("gameOver").hidden = true;  // GAME OVER PIILOO
-    document.getElementById("pauseMenu").hidden = true; // LOGO PIILOO
-
     document.getElementById("sankariMenuBtn").hidden = false; // JÄTEJAHTI BUTTONI PÄÄLLE KUN MENEE MENUU
 
     if (currentItem !== null) currentItem.objekti.remove(); // POSIT VANHA ESINE JOSE SE ON OLEMAASSA
@@ -482,17 +480,18 @@ const ROSKIS_KUVAT = {
 };
 
 function Joulu()
-{   document.body.classList.remove("avaruus");
-    document.body.classList.toggle("joulu");
+{   
+    document.body.classList.remove("avaruus"); // AVARUUS POIS
+    document.body.classList.toggle("joulu"); // JOULU PÄÄLLE
     const joulu = document.body.classList.contains("joulu");
 
     document.getElementById("logo").src =
-        joulu ? "assets/images/roskasankari_joululogo.png" // <--- JOULUMODE PÄÄLLÄ
-              : "assets/images/roskasankari_logo.png";    // <--- JOULUMODE EI PÄÄLLÄ
+        joulu ? "assets/images/roskasankari_joululogo.png" // JOULUMODE PÄÄLLÄ
+              : "assets/images/roskasankari_logo.png";    // JOULUMODE EI PÄÄLLÄ
 
     document.getElementById("tekstilogo").src =
-        joulu ? "assets/images/roskasankari_teksti_logo_joulu.png" // <--- JOULUMODE PÄÄLLÄ
-              : "assets/images/roskasankari_teksti_logo.png"; // <--- JOULUMODE EI PÄÄLLÄ
+        joulu ? "assets/images/roskasankari_teksti_logo_joulu.png" // JOULUMODE PÄÄLLÄ
+              : "assets/images/roskasankari_teksti_logo.png"; // JOULUMODE EI PÄÄLLÄ
 
     PlaySound(aaniClick); // CLICK ÄÄNI
 }
@@ -535,7 +534,7 @@ function LuoLumisade(maara = 60)
     }
 }
 
-LuoLumisade();
+LuoLumisade(); // LAITETAAN LUMISADE
 
 // ========== AVARUUSMODE ===========
 const ufo = document.getElementById("avaruusalus");
@@ -609,7 +608,7 @@ async function NaytaTulokset()
     }
 }
 
-
+// TALLENNA BUTTON
 document.getElementById("tallennaBtn")
     .addEventListener("click", TallennaTulos);
 
@@ -665,11 +664,11 @@ function PaivitaSankari(time)
 
     if (keysMove.jump && sankari.onGround) sankari.vy = -900;
 
-    sankari.vy += 2200 * time;                 // painovoima
-    sankari.x += sankari.vx * time;
-    sankari.y += sankari.vy * time;
+    sankari.vy += 2200 * time; // PAINOVOIMA
+    sankari.x += sankari.vx * time; // SIVULLE
+    sankari.y += sankari.vy * time; // SIVULLE
 
-    if (sankari.y + sankari.h >= lattia)       // maa
+    if (sankari.y + sankari.h >= lattia) // MAAN OÄÄLLÄ
     {
         sankari.y = lattia - sankari.h;
         sankari.vy = 0;
@@ -686,7 +685,7 @@ function PaivitaSankari(time)
 
 function SpawnSankariItem()
 {
-    if (!sankariPaalla) return;
+    if (!sankariPaalla) return; // JOS EI MODE BOOL PÄÄLLÄ NIIN RETURN
 
     const field = document.getElementById("playfield");
     const item = items[Math.floor(Math.random() * items.length)];
@@ -704,14 +703,14 @@ function SpawnSankariItem()
     sankariItems.push({ el: el, x: x, y: -ITEM_KOKO });
 }
 
-function TyhjennaSankariItemit()
+function TyhjennaSankariItemit() // POISTETAAN ITEMS
 {
     for (const it of sankariItems) it.el.remove();
     sankariItems = [];
     spawnAjastin = 0;
 }
 
-function SankriPaalle()
+function SankriPaalle() // JÄTEJAHTI MODE PÄÄLLE
 {
     sankariPaalla = true;
     document.body.classList.add("sankari");   // MOBIILINAPIT SANKARI-MODEEN
@@ -722,7 +721,7 @@ function SankriPaalle()
 
 function PaivitaSankariItemit(time)
 {
-    if (!sankariPaalla) return;
+    if (!sankariPaalla) return; // JOS EI MODE BOOL PÄÄLLÄ NIIN RETURN
 
     const field = document.getElementById("playfield");
     const lattia = field.clientHeight - 20;
@@ -773,7 +772,8 @@ function PaivitaSankariItemit(time)
 // NÄPPÄIMET SANKARI-MODEEN
 function SankariNappain(e, arvo)
 {
-    if (!sankariPaalla) return;
+    if (!sankariPaalla) return; // JOS EI MODE BOOL PÄÄLLÄ NIIN RETURN
+
     switch (e.code)
     {
         case "ArrowLeft":
