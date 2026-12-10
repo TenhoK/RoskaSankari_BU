@@ -72,11 +72,10 @@ function StartGame()
     tila = "playing"; // PISTETÄÄ PELI TILA PÄÄLLE
     score = 0; // PISTEET NOLLAAN
     lives = 3;
-    NollaaPutki();   
-
-    UpdateHud();
-    if (!sankariPaalla) SpawnItem();
-    if (sankariPaalla) AlustaSankari();
+    NollaaPutki(); // NOLLATAA STREAKKI
+    UpdateHud(); // UPDATEE HUDII
+    if (!sankariPaalla) SpawnItem(); // JOS NORMI MODI NII SPAWNAA ROSKA
+    if (sankariPaalla) AlustaSankari(); // JOS EI NORMI MODI NII ALUSTA CHARACTERI
     PlayMusic();
     UpdateHealth();
 
@@ -124,7 +123,6 @@ function NaytaPopup(kuva, kesto = 1.5)
 // ========== PUTKI ============
 let oikeinPutki = 0;
 let ensimmainenOikein = true;
-
 const PUTKI_RAJAT = [5, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100];
 
 function OikeaVastaus()
@@ -135,7 +133,7 @@ function OikeaVastaus()
     if (ensimmainenOikein) 
     {
         ensimmainenOikein = false;
-        NaytaPopup("ensimmainen_oikein.png");
+        NaytaPopup("ensimmainen_oikein.png"); // NÄYTÄ POP UP
     } 
     else if (PUTKI_RAJAT.includes(oikeinPutki)) {
         NaytaPopup("putki_" + oikeinPutki + ".png", oikeinPutki >= 50 ? 2.5 : 1.5);
@@ -147,6 +145,7 @@ function VaaraVastaus()
     oikeinPutki = 0;   // VÄÄRÄ VASTAUS NOLLAAN PUTKEN
 }
 
+// NOLLAA STRRIIKKI
 function NollaaPutki()
 {
     oikeinPutki = 0;
@@ -172,6 +171,7 @@ function SpawnItem()
     PiirräItem();
 }
 
+// PIIRRÄ ROSKA ITEM
 function PiirräItem()
 {
     currentItem.objekti.style.left = currentItem.x + "px";
@@ -614,40 +614,40 @@ document.getElementById("tallennaBtn")
 
 NaytaTulokset();
 
-// ========== SANKARI-MODE: PUTOAVAT ITEMIT ==========
+// ========== PUTOAVAT ITEMIT ==========
 let sankariItems = [];
 let spawnAjastin = 0;
 const ITEM_KOKO = 48;
 
-// ========== SANKARI-MODE ===========
+// ========== ALUSTA JÄTEJAHTI CHARACTERI ===========
 function AlustaSankari()
 {
     const field = document.getElementById("playfield");
     document.getElementById("bins").hidden = false; // RODET PIILOO
     //const sankariPaalla = true;
 
-    // varmista että kenttä toimii absolute-sijoittelun pohjana
+    // VARMISTA ETTÄ KENTTÄ TOIMII
     if (getComputedStyle(field).position === "static") field.style.position = "relative";
 
     if (!sankari.el)
     {
-        sankari.el = document.createElement("img");
-        sankari.el.src = "assets/images/roskasankari_logo.png";   // LUODAAN SANKARI HAHMO
+        sankari.el = document.createElement("img"); // LUODAAN SANKARI HAHMO
+        sankari.el.src = "assets/images/roskasankari_logo.png";
         sankari.el.style.cssText = "position:absolute;z-index:50;pointer-events:none;";
         sankari.el.style.width = sankari.w + "px";
         sankari.el.style.height = sankari.h + "px";
     }
-    if (!sankari.el.isConnected) field.appendChild(sankari.el);   // lisää uudelleen jos kenttä tyhjennettiin
+    if (!sankari.el.isConnected) field.appendChild(sankari.el);   // LISÄÄ UUDELLEEN
     sankari.el.hidden = false;
 
-    // spawn ilmaan -> putoaa maahan
+    // SPAWN ILMAAN NIIN PUTOO MAAHA
     sankari.x = field.clientWidth / 2 - sankari.w / 2;
     sankari.y = 0;
     sankari.vx = 0;
     sankari.vy = 0;
     sankari.onGround = false;
 
-    // piirrä heti, ettei odoteta seuraavaa framea
+    // PIIRETTÄÄ HETI
     sankari.el.style.left = sankari.x + "px";
     sankari.el.style.top = sankari.y + "px";
 }
@@ -688,7 +688,7 @@ function SpawnSankariItem()
     if (!sankariPaalla) return; // JOS EI MODE BOOL PÄÄLLÄ NIIN RETURN
 
     const field = document.getElementById("playfield");
-    const item = items[Math.floor(Math.random() * items.length)];
+    const item = items[Math.floor(Math.random() * items.length)]; // RANDOM ITEMI
 
     const el = document.createElement("img");
     el.className = "item";
@@ -699,7 +699,7 @@ function SpawnSankariItem()
     el.style.pointerEvents = "none";
     field.appendChild(el);
 
-    const x = Math.random() * (field.clientWidth - ITEM_KOKO);
+    const x = Math.random() * (field.clientWidth - ITEM_KOKO); // RANDOM X SIJAINTI
     sankariItems.push({ el: el, x: x, y: -ITEM_KOKO });
 }
 
@@ -713,7 +713,7 @@ function TyhjennaSankariItemit() // POISTETAAN ITEMS
 function SankriPaalle() // JÄTEJAHTI MODE PÄÄLLE
 {
     sankariPaalla = true;
-    document.body.classList.add("sankari");   // MOBIILINAPIT SANKARI-MODEEN
+    document.body.classList.add("sankari");   // MOBIILINAPIT JÄTEJAHTI
     StartGame();
     document.getElementById("bins").hidden = true; // RODET NÄKYVII
     document.getElementById("sankariMenuBtn").hidden = true; // RODET NÄKYVII
@@ -728,10 +728,10 @@ function PaivitaSankariItemit(time)
 
     // UUS ITEM TASASIN VÄLIAJOIN
     spawnAjastin -= time;
-    if (spawnAjastin <= 0)
+    if (spawnAjastin <= 0) // AJASTIN 0 NIIN SPAWN
     {
         SpawnSankariItem();
-        spawnAjastin = Math.max(0.6, 1.5 - score * 0.02);
+        spawnAjastin = Math.max(0.6, 1.5 - score * 0.02); // SPAWN VÄLIAIKA LYHENEE PISTEIDEN MUKAA
     }
 
     const nopeus = 130 + score * 5;
@@ -742,10 +742,9 @@ function PaivitaSankariItemit(time)
         it.y += nopeus * time;
 
         // OSUUKO CHARACTERIIN
-        const osuu = it.x < sankari.x + sankari.w && it.x + ITEM_KOKO > sankari.x &&
-                     it.y < sankari.y + sankari.h && it.y + ITEM_KOKO > sankari.y;
+        const osuu = it.x < sankari.x + sankari.w && it.x + ITEM_KOKO > sankari.x && it.y < sankari.y + sankari.h && it.y + ITEM_KOKO > sankari.y;
 
-        if (osuu)
+        if (osuu) // LISÄTÄÄN SCORE JA POISTETAAN ITEMI
         {
             AddScore();
             it.el.remove();
@@ -753,14 +752,13 @@ function PaivitaSankariItemit(time)
             continue;
         }
 
-        // EHTI MAAHAN
-        if (it.y + ITEM_KOKO >= lattia)
+        if (it.y + ITEM_KOKO >= lattia) // EHTI MAAHAN NII VÄHENNETÄÄN ELÄMII JA POISTETA ITEM
         {
             ReduceLives();
             it.el.remove();
             sankariItems.splice(i, 1);
 
-            if (lives <= 0) { EndGame(); return; }
+            if (lives <= 0) { EndGame(); return; } // JOS HELTTI 0 NII LOPETETAA PELI
             continue;
         }
 
@@ -769,7 +767,7 @@ function PaivitaSankariItemit(time)
     }
 }
 
-// NÄPPÄIMET SANKARI-MODEEN
+// NÄPPÄIMET JÄTEJAHTI MODEEN
 function SankariNappain(e, arvo)
 {
     if (!sankariPaalla) return; // JOS EI MODE BOOL PÄÄLLÄ NIIN RETURN
