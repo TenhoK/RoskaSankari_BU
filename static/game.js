@@ -43,7 +43,7 @@ let lives = 3;             // ElÄMÄT
 const keys = { left: false, right: false, down: false }; // NÄPPÄIMET VASEN JA OIKEE
 
 // SANKARI LIIKKUMIS JUTTUI
-const sankariPaalla = false; // JOS TÄÄ TRUE NIIN SANKARI MODE PÄÄLLÄ
+let sankariPaalla = false; // JOS TÄÄ TRUE NIIN SANKARI MODE PÄÄLLÄ
 const sankari = { el: null, x: 0, y: 0, w: 64, h: 80, vx: 0, vy: 0, onGround: false };
 const keysMove = { left: false, right: false, jump: false };
 
